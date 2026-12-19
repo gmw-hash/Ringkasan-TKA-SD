@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siap TKA SD 2027 — SD Negeri Kaliancar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1e3a5f;
+      --teal: #0f766e;
+      --solo-u-bg: #dbeafe; --solo-u-tx: #1e40af;
+      --solo-m-bg: #e0f2fe; --solo-m-tx: #0369a1;
+      --solo-r-bg: #fef3c7; --solo-r-tx: #92400e;
+      --solo-ea-bg: #fce7f3; --solo-ea-tx: #9d174d;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .solo-U { background: var(--solo-u-bg); color: var(--solo-u-tx); }
+    .solo-M { background: var(--solo-m-bg); color: var(--solo-m-tx); }
+    .solo-R { background: var(--solo-r-bg); color: var(--solo-r-tx); }
+    .solo-EA { background: var(--solo-ea-bg); color: var(--solo-ea-tx); }
+    .card-shadow { box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05); }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .svg-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+    /* Print Styles */
+    .print-only { display: none; }
+    @media print {
+      @page { size: A4; margin: 14mm 12mm; }
+      body { background: #fff !important; color: #000 !important; font-size: 10pt; line-height: 1.45; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      #app-shell { display: block !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+      .print-break-avoid { break-inside: avoid; page-break-inside: avoid; }
+      .print-page-break { break-before: page; page-break-before: always; }
+      .print-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+      .print-table th, .print-table td { border: 1px solid #334155; padding: 5px 7px; text-align: left; vertical-align: top; font-size: 8.8pt; }
+      .print-table th { background: #e2e8f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; font-weight: 700; }
+      .print-badge { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 7.5pt; font-weight: 700; border: 1px solid #94a3b8; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .print-header-kop { border-bottom: 3px double #0f172a; padding-bottom: 8px; margin-bottom: 14px; text-align: center; }
+      .print-sig-grid { display: flex; justify-content: space-between; margin-top: 28px; break-inside: avoid; }
+      .print-sig-col { width: 42%; text-align: center; font-size: 9.5pt; }
+      .print-svg-wrap svg { max-width: 340px !important; height: auto !important; margin: 6px auto !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="no-print fixed top-4 left-1/2 -translate-x-1/2 z-[100] hidden px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold text-white bg-slate-900 transition-all duration-200 max-w-[92vw] text-center"></div>
+
+  <!-- MODAL IN-PAGE -->
+  <div id="modal-overlay" class="no-print fixed inset-0 z-[90] hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Konfirmasi</h3>
+      <p id="modal-message" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-2">
+        <button id="modal-cancel" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Batal</button>
+        <button id="modal-confirm" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1e3a5f] hover:bg-slate-800 transition">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GMAIL GATE (TANPA PASSWORD) -->
+  <div id="gmail-gate" class="no-print min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-[#1e3a5f] via-[#1b4965] to-[#0f766e]">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-[#1e3a5f] to-[#0f766e] p-6 text-white text-center">
+        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-white/15 backdrop-blur flex items-center justify-center border border-white/25">
+          <svg viewBox="0 0 48 48" class="w-10 h-10" fill="none">
+            <path d="M8 12l16-6 16 6v14c0 9.5-7 15.5-16 18C15 41.5 8 35.5 8 26V12z" fill="#fff" fill-opacity="0.2" stroke="#fff" stroke-width="2.5"/>
+            <path d="M17 24l5 5 10-11" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-100">SD Negeri Kaliancar • Kelas VI / Fase C</p>
+        <h1 class="text-2xl font-extrabold mt-1">Siap TKA SD 2027</h1>
+        <p class="text-xs text-sky-100/90 mt-1">Ringkasan Materi &amp; Latihan Soal Taksonomi SOLO</p>
+      </div>
+
+      <form id="gmail-form" class="p-6 space-y-4">
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 text-xs text-sky-900 leading-relaxed">
+          <strong>Tanpa Login &amp; Password!</strong> Cukup masukkan alamat <strong>Gmail aktif</strong> Anda untuk menyimpan progres belajar &amp; skor latihan di perangkat ini.
+        </div>
+
+        <div>
+          <label for="input-gmail" class="block text-xs font-semibold text-slate-700 mb-1">Alamat Gmail Aktif <span class="text-rose-500">*</span></label>
+          <input id="input-gmail" type="email" required placeholder="contoh: nama.siswa@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:border-transparent" />
+          <p id="gmail-error" class="text-xs text-rose-600 mt-1 hidden"></p>
+        </div>
+
+        <div>
+          <label for="input-nama" class="block text-xs font-semibold text-slate-700 mb-1">Nama Siswa / Guru (Opsional)</label>
+          <input id="input-nama" type="text" placeholder="contoh: Budi Santoso"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#0f766e] focus:border-transparent" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#1e3a5f] to-[#0f766e] text-white font-bold text-sm shadow-md hover:opacity-95 active:scale-[0.99] transition">
+          Masuk ke Aplikasi
+        </button>
+
+        <p class="text-[11px] text-center text-slate-500">
+          Catatan: Mode statis GitHub Pages memvalidasi format <code>@gmail.com</code> langsung di browser tanpa mengirim password ke server.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col min-h-screen">
+
+    <!-- TOP BAR (WEB & MOBILE) -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#1e3a5f] to-[#0f766e] flex items-center justify-center text-white font-extrabold text-sm shrink-0">
+            TKA
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Siap TKA SD 2027</h1>
+            <p class="text-[11px] text-slate-500 truncate">SD Negeri Kaliancar • Matematika &amp; B. Indonesia</p>
+          </div>
+        </div>
+
+        <!-- DESKTOP NAV -->
+        <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+          <button data-tab="beranda" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Beranda</button>
+          <button data-tab="materi" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Ringkasan Materi</button>
+          <button data-tab="latihan" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Latihan Soal</button>
+          <button data-tab="kisikisi" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Kisi-Kisi SOLO</button>
+          <button data-tab="cetak" class="nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition">Pusat Cetak</button>
+        </nav>
+
+        <!-- USER BADGE -->
+        <div class="flex items-center gap-2 shrink-0">
+          <div class="hidden sm:flex flex-col items-end leading-tight">
+            <span id="header-user-name" class="text-xs font-bold text-slate-800 max-w-[140px] truncate"></span>
+            <span id="header-user-email" class="text-[10px] text-slate-500 max-w-[160px] truncate"></span>
+          </div>
+          <button id="btn-logout" title="Ganti Gmail" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 transition border border-slate-200">
+            Ganti
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENT CONTAINER -->
+    <main id="main-content" class="no-print flex-1 max-w-6xl w-full mx-auto px-4 pt-5 pb-24 md:pb-10">
+
+      <!-- TAB: BERANDA -->
+      <section id="tab-beranda" class="tab-panel space-y-5"></section>
+
+      <!-- TAB: RINGKASAN MATERI -->
+      <section id="tab-materi" class="tab-panel hidden space-y-4"></section>
+
+      <!-- TAB: LATIHAN SOAL -->
+      <section id="tab-latihan" class="tab-panel hidden space-y-4"></section>
+
+      <!-- TAB: KISI-KISI SOLO -->
+      <section id="tab-kisikisi" class="tab-panel hidden space-y-4"></section>
+
+      <!-- TAB: PUSAT CETAK -->
+      <section id="tab-cetak" class="tab-panel hidden space-y-4"></section>
+
+    </main>
+
+    <!-- MOBILE BOTTOM NAV -->
+    <nav class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 px-1 py-1.5 flex justify-around items-center shadow-lg">
+      <button data-tab="beranda" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        Beranda
+      </button>
+      <button data-tab="materi" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        Materi
+      </button>
+      <button data-tab="latihan" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+        Latihan
+      </button>
+      <button data-tab="kisikisi" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18M9 4v16M15 4v16M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+        Kisi-Kisi
+      </button>
+      <button data-tab="cetak" class="mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z"/></svg>
+        Cetak
+      </button>
+    </nav>
+
+    <!-- DEDICATED PRINT OUTPUT CONTAINER -->
+    <div id="print-area" class="print-only"></div>
+
+  </div>
+
+<script>
+// =========================================================
+// SVG ILLUSTRATIONS (TAJAM DI WEB, MOBILE, DAN CETAK A4)
+// =========================================================
+const SVGS = {
+  pecahanSenilai: `
+    <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram Pecahan Senilai 1/2 = 2/4 = 4/8">
+      <rect x="2" y="2" width="416" height="126" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="72" y="22" font-size="11" font-weight="700" fill="#1e3a5f" text-anchor="middle">1/2</text>
+      <circle cx="72" cy="70" r="38" fill="#e2e8f0" stroke="#1e3a5f" stroke-width="2"/>
+      <path d="M72 32 A38 38 0 0 1 72 108 Z" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.5"/>
+      <text x="140" y="75" font-size="20" font-weight="800" fill="#334155" text-anchor="middle">=</text>
+
+      <text x="210" y="22" font-size="11" font-weight="700" fill="#1e3a5f" text-anchor="middle">2/4</text>
+      <circle cx="210" cy="70" r="38" fill="#e2e8f0" stroke="#1e3a5f" stroke-width="2"/>
+      <path d="M210 32 A38 38 0 0 1 248 70 L210 70 Z" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.5"/>
+      <path d="M248 70 A38 38 0 0 1 210 108 L210 70 Z" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.5"/>
+      <line x1="172" y1="70" x2="248" y2="70" stroke="#1e3a5f" stroke-width="1.5"/>
+      <line x1="210" y1="32" x2="210" y2="108" stroke="#1e3a5f" stroke-width="1.5"/>
+      <text x="278" y="75" font-size="20" font-weight="800" fill="#334155" text-anchor="middle">=</text>
+
+      <text x="348" y="22" font-size="11" font-weight="700" fill="#1e3a5f" text-anchor="middle">4/8</text>
+      <circle cx="348" cy="70" r="38" fill="#e2e8f0" stroke="#1e3a5f" stroke-width="2"/>
+      <path d="M348 32 A38 38 0 0 1 348 108 L348 70 Z" fill="#3b82f6" stroke="#1e3a5f" stroke-width="1.5"/>
+      <line x1="310" y1="70" x2="386" y2="70" stroke="#1e3a5f" stroke-width="1.2"/>
+      <line x1="348" y1="32" x2="348" y2="108" stroke="#1e3a5f" stroke-width="1.2"/>
+      <line x1="321" y1="43" x2="375" y2="97" stroke="#1e3a5f" stroke-width="1.2"/>
+      <line x1="375" y1="43" x2="321" y2="97" stroke="#1e3a5f" stroke-width="1.2"/>
+      <text x="210" y="121" font-size="9.5" fill="#475569" text-anchor="middle">Luas daerah diarsir sama besar (pembilang dan penyebut dikali bilangan yang sama)</text>
+    </svg>`,
+
+  pecahanBar: `
+    <svg viewBox="0 0 420 110" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pecahan 3/8 bagian diarsir">
+      <rect x="2" y="2" width="416" height="106" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="210" y="24" font-size="11" font-weight="700" fill="#1e3a5f" text-anchor="middle">Model Pita Pecahan (3 bagian diarsir dari 8 bagian sama besar)</text>
+      <g transform="translate(50,38)">
+        <rect x="0" y="0" width="40" height="40" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="40" y="0" width="40" height="40" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="80" y="0" width="40" height="40" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="120" y="0" width="40" height="40" fill="#f1f5f9" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="160" y="0" width="40" height="40" fill="#f1f5f9" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="200" y="0" width="40" height="40" fill="#f1f5f9" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="240" y="0" width="40" height="40" fill="#f1f5f9" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="280" y="0" width="40" height="40" fill="#f1f5f9" stroke="#1e3a5f" stroke-width="1.5"/>
+      </g>
+      <text x="210" y="96" font-size="10" fill="#334155" text-anchor="middle">3/8 = 6/16 = 9/24 = 0,375 = 37,5%</text>
+    </svg>`,
+
+  garisBilanganPD: `
+    <svg viewBox="0 0 420 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Garis bilangan pecahan, desimal, dan persen">
+      <rect x="2" y="2" width="416" height="108" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="210" y="20" font-size="10.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Kesetaraan Pecahan, Desimal, dan Persen</text>
+      <line x1="40" y1="54" x2="380" y2="54" stroke="#1e3a5f" stroke-width="2.5"/>
+      <g font-size="9.5" text-anchor="middle" fill="#0f172a">
+        <line x1="40" y1="46" x2="40" y2="62" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="40" y="38" font-weight="700">0</text><text x="40" y="76">0,0</text><text x="40" y="90" fill="#0f766e">0%</text>
+
+        <line x1="125" y1="46" x2="125" y2="62" stroke="#2563eb" stroke-width="2"/>
+        <text x="125" y="38" font-weight="700">1/4</text><text x="125" y="76">0,25</text><text x="125" y="90" fill="#0f766e">25%</text>
+
+        <line x1="210" y1="46" x2="210" y2="62" stroke="#2563eb" stroke-width="2"/>
+        <text x="210" y="38" font-weight="700">1/2</text><text x="210" y="76">0,5</text><text x="210" y="90" fill="#0f766e">50%</text>
+
+        <line x1="295" y1="46" x2="295" y2="62" stroke="#2563eb" stroke-width="2"/>
+        <text x="295" y="38" font-weight="700">3/4</text><text x="295" y="76">0,75</text><text x="295" y="90" fill="#0f766e">75%</text>
+
+        <line x1="380" y1="46" x2="380" y2="62" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="380" y="38" font-weight="700">1</text><text x="380" y="76">1,0</text><text x="380" y="90" fill="#0f766e">100%</text>
+      </g>
+    </svg>`,
+
+  bangunDatar: `
+    <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Gabungan bangun datar kebun persegi panjang dan segitiga">
+      <rect x="2" y="2" width="416" height="136" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <rect x="42" y="32" width="140" height="75" fill="#bfdbfe" stroke="#1e3a5f" stroke-width="2"/>
+      <text x="112" y="74" font-size="11" font-weight="700" fill="#1e3a5f" text-anchor="middle">L = p × l</text>
+      <text x="112" y="122" font-size="10" fill="#334155" text-anchor="middle">Persegi Panjang (p = 12 m)</text>
+      <text x="27" y="73" font-size="10" fill="#334155" text-anchor="middle" transform="rotate(-90 27 73)">l = 8 m</text>
+
+      <polygon points="240,107 375,107 307,30" fill="#bbf7d0" stroke="#0f766e" stroke-width="2"/>
+      <line x1="307" y1="30" x2="307" y2="107" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="307" y="122" font-size="10" fill="#334155" text-anchor="middle">Segitiga (alas = 10 m, t = 6 m)</text>
+      <text x="330" y="73" font-size="9.5" font-weight="700" fill="#0f766e">t</text>
+      <text x="307" y="22" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">L = ½ × a × t</text>
+    </svg>`,
+
+  denahGabungan: `
+    <svg viewBox="0 0 380 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Denah lantai berbentuk huruf L">
+      <rect x="2" y="2" width="376" height="136" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <path d="M80 28 H220 V72 H300 V112 H80 Z" fill="#dbeafe" stroke="#1e3a5f" stroke-width="2"/>
+      <line x1="220" y1="72" x2="220" y2="112" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4,3"/>
+      <text x="150" y="68" font-size="11" font-weight="700" fill="#1e3a5f" text-anchor="middle">Bagian I</text>
+      <text x="150" y="82" font-size="9.5" fill="#1e3a5f" text-anchor="middle">10 m × 8 m</text>
+      <text x="260" y="92" font-size="10" font-weight="700" fill="#1e3a5f" text-anchor="middle">Bagian II</text>
+      <text x="260" y="104" font-size="9" fill="#1e3a5f" text-anchor="middle">6 m × 4 m</text>
+      <text x="150" y="20" font-size="9.5" fill="#334155" text-anchor="middle">10 m</text>
+      <text x="64" y="73" font-size="9.5" fill="#334155" text-anchor="middle">8 m</text>
+      <text x="318" y="95" font-size="9.5" fill="#334155" text-anchor="middle">4 m</text>
+      <text x="190" y="128" font-size="9.5" fill="#334155" text-anchor="middle">Total panjang bawah = 16 m</text>
+    </svg>`,
+
+  bangunRuang: `
+    <svg viewBox="0 0 420 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram Kubus dan Balok">
+      <rect x="2" y="2" width="416" height="136" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <!-- Kubus -->
+      <g transform="translate(55,34)">
+        <polygon points="0,24 24,0 84,0 60,24" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.8"/>
+        <rect x="0" y="24" width="60" height="60" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.8"/>
+        <polygon points="60,24 84,0 84,60 60,84" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.8"/>
+        <text x="42" y="101" font-size="10" font-weight="700" fill="#1e3a5f" text-anchor="middle">Kubus (V = s × s × s)</text>
+      </g>
+      <!-- Balok -->
+      <g transform="translate(215,34)">
+        <polygon points="0,28 28,4 148,4 120,28" fill="#a7f3d0" stroke="#0f766e" stroke-width="1.8"/>
+        <rect x="0" y="28" width="120" height="56" fill="#34d399" stroke="#0f766e" stroke-width="1.8"/>
+        <polygon points="120,28 148,4 148,60 120,84" fill="#059669" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="60" y="96" font-size="9.5" fill="#0f766e" text-anchor="middle">p</text>
+        <text x="142" y="79" font-size="9.5" fill="#0f766e">l</text>
+        <text x="-9" y="59" font-size="9.5" fill="#0f766e">t</text>
+        <text x="74" y="101" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">Balok (V = p × l × t)</text>
+      </g>
+    </svg>`,
+
+  visualisasiKubus: `
+    <svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tampak depan, atas, dan samping susunan kubus">
+      <rect x="2" y="2" width="416" height="131" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="70" y="20" font-size="10" font-weight="700" fill="#1e3a5f" text-anchor="middle">Susunan Kubus</text>
+      <!-- 3D L-stack: base 2x1, top left 1 -->
+      <g transform="translate(30,36)">
+        <polygon points="0,42 16,28 46,28 30,42" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.3"/>
+        <rect x="0" y="42" width="30" height="30" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.3"/>
+        <polygon points="30,42 46,28 46,58 30,72" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.3"/>
+        <!-- kanan -->
+        <polygon points="30,42 46,28 76,28 60,42" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.3"/>
+        <rect x="30" y="42" width="30" height="30" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.3"/>
+        <polygon points="60,42 76,28 76,58 60,72" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.3"/>
+        <!-- atas kiri -->
+        <polygon points="0,12 16,-2 46,-2 30,12" fill="#fde68a" stroke="#92400e" stroke-width="1.3"/>
+        <rect x="0" y="12" width="30" height="30" fill="#fcd34d" stroke="#92400e" stroke-width="1.3"/>
+        <polygon points="30,12 46,-2 46,28 30,42" fill="#f59e0b" stroke="#92400e" stroke-width="1.3"/>
+      </g>
+      <!-- Tampak Depan -->
+      <g transform="translate(155,44)">
+        <text x="26" y="-24" font-size="10" font-weight="700" fill="#1e3a5f" text-anchor="middle">Tampak Depan</text>
+        <rect x="0" y="0" width="26" height="26" fill="#fcd34d" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="0" y="26" width="26" height="26" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="26" y="26" width="26" height="26" fill="#60a5fa" stroke="#1e3a5f" stroke-width="1.5"/>
+      </g>
+      <!-- Tampak Atas -->
+      <g transform="translate(245,57)">
+        <text x="26" y="-37" font-size="10" font-weight="700" fill="#1e3a5f" text-anchor="middle">Tampak Atas</text>
+        <rect x="0" y="0" width="26" height="26" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="26" y="0" width="26" height="26" fill="#93c5fd" stroke="#1e3a5f" stroke-width="1.5"/>
+      </g>
+      <!-- Tampak Samping Kanan -->
+      <g transform="translate(340,44)">
+        <text x="13" y="-24" font-size="10" font-weight="700" fill="#1e3a5f" text-anchor="middle">Samping</text>
+        <rect x="0" y="0" width="26" height="26" fill="#f59e0b" stroke="#1e3a5f" stroke-width="1.5"/>
+        <rect x="0" y="26" width="26" height="26" fill="#2563eb" stroke="#1e3a5f" stroke-width="1.5"/>
+      </g>
+      <text x="210" y="122" font-size="9.2" fill="#475569" text-anchor="middle">Amati jumlah baris/kolom dan tinggi tumpukan dari setiap sudut pandang</text>
+    </svg>`,
+
+  tanggaSatuan: `
+    <svg viewBox="0 0 420 130" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tangga konversi satuan panjang dan segitiga kecepatan">
+      <rect x="2" y="2" width="416" height="126" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="128" y="20" font-size="10.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Tangga Satuan Panjang</text>
+      <g font-size="9" font-weight="700" fill="#1e3a5f" text-anchor="middle">
+        <rect x="18" y="28" width="32" height="16" rx="3" fill="#dbeafe" stroke="#1e3a5f"/><text x="34" y="39">km</text>
+        <rect x="46" y="42" width="32" height="16" rx="3" fill="#dbeafe" stroke="#1e3a5f"/><text x="62" y="53">hm</text>
+        <rect x="74" y="56" width="32" height="16" rx="3" fill="#dbeafe" stroke="#1e3a5f"/><text x="90" y="67">dam</text>
+        <rect x="102" y="70" width="32" height="16" rx="3" fill="#93c5fd" stroke="#1e3a5f"/><text x="118" y="81">m</text>
+        <rect x="130" y="84" width="32" height="16" rx="3" fill="#dbeafe" stroke="#1e3a5f"/><text x="146" y="95">dm</text>
+        <rect x="158" y="98" width="32" height="16" rx="3" fill="#dbeafe" stroke="#1e3a5f"/><text x="174" y="109">cm</text>
+        <rect x="186" y="108" width="32" height="15" rx="3" fill="#dbeafe" stroke="#1e3a5f"/><text x="202" y="119">mm</text>
+      </g>
+      <text x="48" y="105" font-size="8.5" fill="#0f766e" font-weight="600">↑ Bagi 10</text>
+      <text x="176" y="48" font-size="8.5" fill="#b45309" font-weight="600">↓ Kali 10</text>
+      <!-- Segitiga Kecepatan -->
+      <line x1="252" y1="16" x2="252" y2="114" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+      <text x="334" y="20" font-size="10.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Segitiga J-K-W</text>
+      <polygon points="334,30 278,108 390,108" fill="#fef3c7" stroke="#92400e" stroke-width="2"/>
+      <line x1="306" y1="69" x2="362" y2="69" stroke="#92400e" stroke-width="1.8"/>
+      <line x1="334" y1="69" x2="334" y2="108" stroke="#92400e" stroke-width="1.8"/>
+      <text x="334" y="59" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">J</text>
+      <text x="313" y="96" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">K</text>
+      <text x="355" y="96" font-size="14" font-weight="800" fill="#92400e" text-anchor="middle">W</text>
+      <text x="334" y="122" font-size="8.3" fill="#475569" text-anchor="middle">J = Jarak • K = Kecepatan • W = Waktu</text>
+    </svg>`,
+
+  sudutJam: `
+    <svg viewBox="0 0 420 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sudut pada jarum jam">
+      <rect x="2" y="2" width="416" height="124" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <!-- 02:00 = 60 derajat (lancip) -->
+      <g transform="translate(80,62)">
+        <circle cx="0" cy="0" r="38" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="0" y="-26" font-size="8" font-weight="700" text-anchor="middle">12</text>
+        <text x="29" y="3" font-size="8" font-weight="700" text-anchor="middle">3</text>
+        <text x="0" y="33" font-size="8" font-weight="700" text-anchor="middle">6</text>
+        <text x="-29" y="3" font-size="8" font-weight="700" text-anchor="middle">9</text>
+        <line x1="0" y1="0" x2="0" y2="-22" stroke="#1e3a5f" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="17" y2="-10" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M0 -14 A14 14 0 0 1 12 -7" fill="none" stroke="#f59e0b" stroke-width="2"/>
+        <text x="0" y="54" font-size="9.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">02.00 = 60° (Lancip)</text>
+      </g>
+      <!-- 03:00 = 90 derajat (siku-siku) -->
+      <g transform="translate(210,62)">
+        <circle cx="0" cy="0" r="38" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="0" y="-26" font-size="8" font-weight="700" text-anchor="middle">12</text>
+        <text x="29" y="3" font-size="8" font-weight="700" text-anchor="middle">3</text>
+        <text x="0" y="33" font-size="8" font-weight="700" text-anchor="middle">6</text>
+        <text x="-29" y="3" font-size="8" font-weight="700" text-anchor="middle">9</text>
+        <line x1="0" y1="0" x2="0" y2="-22" stroke="#1e3a5f" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="20" y2="0" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+        <polyline points="0,-10 10,-10 10,0" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+        <text x="0" y="54" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">03.00 = 90° (Siku-siku)</text>
+      </g>
+      <!-- 04:00 = 120 derajat (tumpul) -->
+      <g transform="translate(340,62)">
+        <circle cx="0" cy="0" r="38" fill="#fff" stroke="#1e3a5f" stroke-width="2"/>
+        <text x="0" y="-26" font-size="8" font-weight="700" text-anchor="middle">12</text>
+        <text x="29" y="3" font-size="8" font-weight="700" text-anchor="middle">3</text>
+        <text x="0" y="33" font-size="8" font-weight="700" text-anchor="middle">6</text>
+        <text x="-29" y="3" font-size="8" font-weight="700" text-anchor="middle">9</text>
+        <line x1="0" y1="0" x2="0" y2="-22" stroke="#1e3a5f" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="0" y1="0" x2="17" y2="10" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M0 -14 A14 14 0 0 1 12 7" fill="none" stroke="#9d174d" stroke-width="2"/>
+        <text x="0" y="54" font-size="9.5" font-weight="700" fill="#9d174d" text-anchor="middle">04.00 = 120° (Tumpul)</text>
+      </g>
+    </svg>`,
+
+  diagramBatang: `
+    <svg viewBox="0 0 420 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram batang buku yang dipinjam siswa">
+      <rect x="2" y="2" width="416" height="128" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="210" y="18" font-size="10.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Diagram Batang Peminjaman Buku Perpustakaan</text>
+      <line x1="56" y1="100" x2="386" y2="100" stroke="#334155" stroke-width="1.8"/>
+      <line x1="56" y1="28" x2="56" y2="100" stroke="#334155" stroke-width="1.8"/>
+      <g font-size="8.5" fill="#475569" text-anchor="end">
+        <text x="50" y="103">0</text><text x="50" y="85">10</text><text x="50" y="67">20</text><text x="50" y="49">30</text><text x="50" y="32">40</text>
+      </g>
+      <rect x="82" y="55" width="42" height="45" fill="#3b82f6" rx="3"/>
+      <text x="103" y="51" font-size="9" font-weight="700" fill="#1e3a5f" text-anchor="middle">25</text>
+      <text x="103" y="114" font-size="9" fill="#0f172a" text-anchor="middle">Cerita</text>
+
+      <rect x="156" y="37" width="42" height="63" fill="#0f766e" rx="3"/>
+      <text x="177" y="33" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">35</text>
+      <text x="177" y="114" font-size="9" fill="#0f172a" text-anchor="middle">Sains</text>
+
+      <rect x="230" y="64" width="42" height="36" fill="#f59e0b" rx="3"/>
+      <text x="251" y="60" font-size="9" font-weight="700" fill="#92400e" text-anchor="middle">20</text>
+      <text x="251" y="114" font-size="9" fill="#0f172a" text-anchor="middle">Sejarah</text>
+
+      <rect x="304" y="46" width="42" height="54" fill="#db2777" rx="3"/>
+      <text x="325" y="42" font-size="9" font-weight="700" fill="#9d174d" text-anchor="middle">30</text>
+      <text x="325" y="114" font-size="9" fill="#0f172a" text-anchor="middle">Komik</text>
+    </svg>`,
+
+  biopori: `
+    <svg viewBox="0 0 420 135" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi penampang lubang resapan biopori">
+      <rect x="2" y="2" width="416" height="131" rx="10" fill="#f0fdf4" stroke="#86efac"/>
+      <text x="210" y="19" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">Penampang Lubang Resapan Biopori</text>
+      <!-- Tanah -->
+      <rect x="30" y="46" width="360" height="72" fill="#92400e" rx="4"/>
+      <rect x="30" y="42" width="360" height="10" fill="#16a34a"/>
+      <!-- Lubang pipa biopori -->
+      <rect x="178" y="42" width="64" height="66" fill="#fef3c7" stroke="#0f766e" stroke-width="2.5"/>
+      <!-- Sampah organik di dalam -->
+      <circle cx="195" cy="58" r="6" fill="#65a30d"/><circle cx="215" cy="64" r="7" fill="#4d7c0f"/>
+      <circle cx="204" cy="78" r="8" fill="#854d0e"/><circle cx="222" cy="88" r="6" fill="#65a30d"/>
+      <circle cx="192" cy="94" r="6" fill="#a16207"/>
+      <!-- Air hujan masuk -->
+      <path d="M196 24 L196 40 M210 24 L210 40 M224 24 L224 40" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/>
+      <!-- Resapan ke samping -->
+      <path d="M178 72 L138 72 M178 92 L132 92 M242 72 L282 72 M242 92 L288 92" stroke="#38bdf8" stroke-width="2" stroke-dasharray="3,2"/>
+      <!-- Label -->
+      <text x="115" y="68" font-size="9" font-weight="700" fill="#fff" text-anchor="end">Air meresap</text>
+      <text x="115" y="80" font-size="8.5" fill="#e0f2fe" text-anchor="end">melalui pori tanah</text>
+      <text x="305" y="68" font-size="9" font-weight="700" fill="#fff">Sampah organik</text>
+      <text x="305" y="80" font-size="8.5" fill="#fef08a">→ menjadi kompos</text>
+      <text x="305" y="96" font-size="8.5" fill="#e0f2fe">→ mengundang cacing</text>
+    </svg>`,
+
+  panelSurya: `
+    <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alur kerja sistem panel surya">
+      <rect x="2" y="2" width="416" height="116" rx="10" fill="#f0f9ff" stroke="#7dd3fc"/>
+      <text x="210" y="19" font-size="10.5" font-weight="700" fill="#0369a1" text-anchor="middle">Skema Kerja Sistem Panel Surya (PLTS)</text>
+      <!-- Matahari -->
+      <circle cx="52" cy="64" r="18" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+      <text x="52" y="102" font-size="8.5" font-weight="700" fill="#854d0e" text-anchor="middle">Sinar Matahari</text>
+      <path d="M76 64 H104" stroke="#0284c7" stroke-width="2.5" marker-end="url(#arr)"/>
+      <!-- Sel Fotovoltaik -->
+      <rect x="108" y="42" width="82" height="44" rx="6" fill="#1e3a5f" stroke="#0f172a" stroke-width="1.5"/>
+      <line x1="108" y1="64" x2="190" y2="64" stroke="#93c5fd" stroke-width="1"/>
+      <line x1="135" y1="42" x2="135" y2="86" stroke="#93c5fd" stroke-width="1"/>
+      <line x1="163" y1="42" x2="163" y2="86" stroke="#93c5fd" stroke-width="1"/>
+      <text x="149" y="102" font-size="8.5" font-weight="700" fill="#1e3a5f" text-anchor="middle">Sel Fotovoltaik (DC)</text>
+      <path d="M194 64 H222" stroke="#0284c7" stroke-width="2.5"/>
+      <!-- Inverter -->
+      <rect x="226" y="44" width="76" height="40" rx="6" fill="#0f766e" stroke="#134e4a" stroke-width="1.5"/>
+      <text x="264" y="68" font-size="9.5" font-weight="700" fill="#fff" text-anchor="middle">INVERTER</text>
+      <text x="264" y="102" font-size="8.5" font-weight="700" fill="#0f766e" text-anchor="middle">Ubah DC → AC</text>
+      <path d="M306 64 H334" stroke="#0284c7" stroke-width="2.5"/>
+      <!-- Beban -->
+      <rect x="338" y="44" width="62" height="40" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+      <text x="369" y="68" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="middle">Lampu</text>
+      <text x="369" y="102" font-size="8.5" font-weight="700" fill="#92400e" text-anchor="middle">Beban Listrik</text>
+    </svg>`,
+
+  mikroplastik: `
+    <svg viewBox="0 0 420 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tahap fragmentasi mikroplastik">
+      <rect x="2" y="2" width="416" height="108" rx="10" fill="#fff1f2" stroke="#fecdd3"/>
+      <text x="210" y="19" font-size="10.5" font-weight="700" fill="#9f1239" text-anchor="middle">Tahap Fragmentasi &amp; Dampak Mikroplastik</text>
+      <g font-size="8.8" font-weight="700" text-anchor="middle">
+        <rect x="18" y="34" width="84" height="48" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="60" y="54" fill="#9f1239">1. Sampah</text><text x="60" y="68" fill="#9f1239">Plastik</text>
+        <text x="112" y="62" font-size="14" fill="#be123c">→</text>
+
+        <rect x="122" y="34" width="84" height="48" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="164" y="54" fill="#9f1239">2. Terurai</text><text x="164" y="68" fill="#9f1239">Panas/Ombak</text>
+        <text x="216" y="62" font-size="14" fill="#be123c">→</text>
+
+        <rect x="226" y="34" width="84" height="48" rx="8" fill="#ffffff" stroke="#e11d48" stroke-width="1.5"/>
+        <text x="268" y="54" fill="#9f1239">3. Partikel</text><text x="268" y="68" fill="#9f1239">&lt; 5 mm</text>
+        <text x="320" y="62" font-size="14" fill="#be123c">→</text>
+
+        <rect x="330" y="34" width="72" height="48" rx="8" fill="#ffe4e6" stroke="#9f1239" stroke-width="1.5"/>
+        <text x="366" y="54" fill="#881337">4. Rantai</text><text x="366" y="68" fill="#881337">Makanan</text>
+      </g>
+      <text x="210" y="98" font-size="8.5" fill="#475569" text-anchor="middle">Partikel mikroplastik sulit terurai dan dapat tertelan biota laut hingga manusia</text>
+    </svg>`,
+
+  surveiSarapan: `
+    <svg viewBox="0 0 420 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik hasil survei sarapan siswa">
+      <rect x="2" y="2" width="416" height="116" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+      <text x="210" y="18" font-size="10.2" font-weight="700" fill="#0f766e" text-anchor="middle">Data Survei Kebiasaan Sarapan (Total: 100 Siswa Kelas VI)</text>
+      <g font-size="9.2" fill="#0f172a">
+        <text x="125" y="42" text-anchor="end">Sarapan Rutin</text>
+        <rect x="134" y="32" width="192" height="16" rx="3" fill="#0f766e"/>
+        <text x="333" y="44" font-weight="700">64%</text>
+
+        <text x="125" y="68" text-anchor="end">Kadang-kadang</text>
+        <rect x="134" y="58" width="78" height="16" rx="3" fill="#f59e0b"/>
+        <text x="219" y="70" font-weight="700">26%</text>
+
+        <text x="125" y="94" text-anchor="end">Tidak Sarapan</text>
+        <rect x="134" y="84" width="30" height="16" rx="3" fill="#e11d48"/>
+        <text x="171" y="96" font-weight="700">10%</text>
+      </g>
+    </svg>`
+};
+
+// =========================================================
+// DATA RINGKASAN MATERI LENGKAP (SESUAI KISI-KISI TKA 2027)
+// =========================================================
+const MATERI_DATA = [
+  // MATEMATIKA
+  {
+    id: 'mtk-1', mapel: 'MTK', kategori: 'Bilangan',
+    judul: '1. Pecahan Senilai',
+    soalTerkait: 'No. 1, 2', level: ['U', 'M'],
+    svg: 'pecahanSenilai',
+    ringkas: 'Pecahan senilai adalah pecahan yang memiliki nilai atau luas daerah arsir sama meskipun angka pembilang dan penyebutnya berbeda.',
+    kataKunci: [
+      { k: 'senilai / setara', arti: 'Kali atau bagi pembilang & penyebut dengan angka yang sama' },
+      { k: 'daerah diarsir', arti: 'Pembilang = bagian diarsir, Penyebut = seluruh bagian sama besar' },
+      { k: 'paling sederhana', arti: 'Bagi pembilang & penyebut dengan FPB keduanya' },
+      { k: 'pasangan senilai (PGK)', arti: 'Uji perkalian silang: a × d harus sama dengan b × c' }
+    ],
+    poin: [
+      '<strong>Cara mencari pecahan senilai:</strong> <code>a/b = (a×n)/(b×n)</code> atau <code>(a÷n)/(b÷n)</code> dengan <code>n ≠ 0</code>. Contoh: <code>1/2 = 2/4 = 3/6 = 4/8 = 5/10</code>.',
+      '<strong>Pada gambar:</strong> Pastikan semua potongan berukuran sama besar dulu sebelum menghitung jumlah bagian yang diarsir.',
+      '<strong>Uji cepat perkalian silang:</strong> Untuk mengecek apakah <code>2/3 = 6/9</code>, hitung <code>2×9 = 18</code> dan <code>3×6 = 18</code> → sama, berarti <strong>senilai</strong>.',
+      '<strong>Menyederhanakan:</strong> Bagi terus dengan bilangan prima yang sama (2, 3, 5, 7) sampai tidak bisa dibagi lagi.'
+    ],
+    contoh: 'Jika 4 bagian dari 12 kotak diarsir → <code>4/12</code>. Bagi pembilang dan penyebut dengan FPB(4,12)=4 → <strong>1/3</strong>. Pecahan senilai lainnya: <code>2/6, 8/24, 10/30</code>.',
+    tips: 'Pada soal PG Kompleks, periksa <strong>keempat opsi satu per satu</strong> dengan perkalian silang agar tidak ada jawaban benar yang terlewat.',
+    jebakan: 'Jangan menambah atau mengurang pembilang dan penyebut dengan angka sama (mis. <code>1/2 ≠ (1+1)/(2+1) = 2/3</code>)!'
+  },
+  {
+    id: 'mtk-2', mapel: 'MTK', kategori: 'Bilangan',
+    judul: '2. Pecahan, Desimal, dan Persen',
+    soalTerkait: 'No. 3, 4, 5', level: ['U', 'M', 'R'],
+    svg: 'garisBilanganPD',
+    ringkas: 'Satu nilai dapat ditulis dalam tiga bentuk: pecahan biasa, desimal, dan persen (%). Menguasai konversi memudahkan soal nilai ulangan, diskon, dan survei.',
+    kataKunci: [
+      { k: 'persen (%)', arti: 'Artinya per seratus (/100), mis. 65% = 65/100' },
+      { k: 'urutkan terkecil → terbesar', arti: 'Ubah SEMUA angka ke bentuk persen atau desimal 2 angka belakang koma' },
+      { k: 'lebih besar / lebih sedikit', arti: 'Bandingkan angkanya setelah satuannya sama (sama-sama persen)' },
+      { k: 'gabungan bagian', arti: 'Jumlahkan persentase kedua kategori yang ditanyakan' }
+    ],
+    poin: [
+      '<strong>Persen → Pecahan sederhana:</strong> Tulis per 100 lalu bagi FPB. Contoh: <code>40% = 40/100 = 2/5</code>; <code>65% = 65/100 = 13/20</code>.',
+      '<strong>Desimal → Pecahan:</strong> 1 angka belakang koma = per 10; 2 angka = per 100; 3 angka = per 1.000. Contoh: <code>0,35 = 35/100 = 7/20</code>.',
+      '<strong>Pecahan → Persen:</strong> Kalikan dengan <code>100%</code>. Contoh: <code>3/8 × 100% = 300/8 = 37,5%</code>.',
+      '<strong>Tabel hafalan cepat:</strong> <code>1/2 = 0,5 = 50%</code> | <code>1/4 = 0,25 = 25%</code> | <code>3/4 = 0,75 = 75%</code> | <code>1/5 = 0,2 = 20%</code> | <code>2/5 = 0,4 = 40%</code> | <code>3/5 = 0,6 = 60%</code> | <code>1/8 = 0,125 = 12,5%</code>.'
+    ],
+    contoh: 'Urutkan <code>3/5; 0,55; 65%; 3/8</code> dari terkecil: ubah ke persen → <code>60%; 55%; 65%; 37,5%</code>. Urutan: <strong>3/8; 0,55; 3/5; 65%</strong>.',
+    tips: 'Saat membaca soal Benar–Salah tentang survei, ubah dulu <strong>semua pecahan & desimal menjadi persen</strong>, lalu cek satu per satu pernyataan di tabel.',
+    jebakan: 'Hati-hati membandingkan desimal: <code>0,4</code> itu <strong>40%</strong> (lebih besar dari <code>0,35 = 35%</code>), bukan 4%!'
+  },
+  {
+    id: 'mtk-3', mapel: 'MTK', kategori: 'Bilangan',
+    judul: '3. Operasi Hitung Pecahan & Bilangan Asli',
+    soalTerkait: 'No. 6, 7, 8', level: ['U', 'M', 'R'],
+    svg: 'pecahanBar',
+    ringkas: 'Mencakup penjumlahan/pengurangan pecahan berpenyebut berbeda serta perkalian/pembagian pecahan dengan bilangan asli (sesuai kisi-kisi: tanpa perkalian antarpecahan).',
+    kataKunci: [
+      { k: 'total / digabung / beli lagi', arti: 'Operasi PENJUMLAHAN (samakan penyebut dengan KPK)' },
+      { k: 'sisa / dipakai / dipotong', arti: 'Operasi PENGURANGAN (samakan penyebut dengan KPK)' },
+      { k: 'membuat ... loyang / porsi', arti: 'Operasi PERKALIAN: n × (a/b) = (n × a) / b' },
+      { k: 'dibagi sama panjang/rata', arti: 'Operasi PEMBAGIAN: (a/b) ÷ n = a / (b × n)' }
+    ],
+    poin: [
+      '<strong>Penjumlahan/Pengurangan:</strong> Cari KPK penyebut terlebih dahulu. Contoh: <code>2/3 + 1/6 = 4/6 + 1/6 = 5/6</code>.',
+      '<strong>Bilangan campuran → Pecahan biasa:</strong> <code>2 3/4 = (2×4 + 3)/4 = 11/4</code>.',
+      '<strong>Kali pecahan dengan bilangan asli:</strong> Kalikan pembilang saja, penyebut tetap. Contoh: <code>4 × 3/4 = 12/4 = 3</code>.',
+      '<strong>Bagi pecahan dengan bilangan asli:</strong> Kalikan penyebut dengan pembagi. Contoh: <code>(11/4) ÷ 2 = 11/(4×2) = 11/8 = 1 3/8</code>.'
+    ],
+    contoh: 'Pita 5 m dipotong 3 × 3/4 m = 9/4 m (2 1/4 m). Sisa = <code>20/4 - 9/4 = 11/4 m</code>. Dibagi 2 adik → <code>(11/4) ÷ 2 = 11/8 = 1 3/8 m</code> per adik.',
+    tips: 'Tulis langkah berurutan untuk soal multi-langkah: (1) hitung total dipakai → (2) hitung sisa → (3) bagi rata.',
+    jebakan: 'Saat menjumlahkan pecahan, <strong>jangan pernah menjumlahkan penyebutnya</strong> (<code>2/3 + 1/6 ≠ 3/9</code>)!'
+  },
+  {
+    id: 'mtk-4', mapel: 'MTK', kategori: 'Bilangan',
+    judul: '4. Operasi Bilangan Cacah (4 Operasi)',
+    soalTerkait: 'No. 9, 10, 11', level: ['U', 'R', 'EA'],
+    svg: null,
+    ringkas: 'Menyelesaikan masalah sehari-hari (belanja, stok barang, produksi, dan efisiensi anggaran sekolah) memakai penjumlahan, pengurangan, perkalian, dan pembagian.',
+    kataKunci: [
+      { k: 'setiap kotak / pack berisi ...', arti: 'Kalikan jumlah wadah × isi per wadah' },
+      { k: 'uang kembalian / sisa', arti: 'Uang dibayar − Total belanja' },
+      { k: 'tidak melebihi anggaran', arti: 'Total biaya ≤ batas anggaran yang tersedia' },
+      { k: 'paling efisien (EA)', arti: 'Total mendekati/pas anggaran tanpa sisa berlebih dan sesuai syarat minimal' }
+    ],
+    poin: [
+      '<strong>Aturan KaBaTaKu:</strong> Kerjakan (1) dalam tanda kurung → (2) Kali/Bagi dari kiri ke kanan → (3) Tambah/Kurang dari kiri ke kanan.',
+      '<strong>Menghitung belanja:</strong> Hitung subtotal tiap jenis barang dulu: <code>(jumlah × harga satuan)</code>, baru dijumlahkan semuanya.',
+      '<strong>Evaluasi kombinasi anggaran (Extended Abstract):</strong> Uji setiap opsi kombinasi, coret opsi yang melanggar syarat minimal atau melebihi anggaran, lalu pilih yang paling efisien.'
+    ],
+    contoh: '3 pack pulpen (@Rp18.000) + 5 buku (@Rp6.500) = Rp54.000 + Rp32.500 = Rp86.500. Bayar 2×Rp50.000 = Rp100.000 → Kembalian = <strong>Rp13.500</strong>.',
+    tips: 'Garis bawahi kalimat tanya terakhir: pastikan tidak salah menjawab <em>total belanja</em> padahal yang diminta <em>uang kembalian</em>.',
+    jebakan: 'Lupa mengalikan jumlah lembar uang saat membaca "2 lembar uang Rp50.000" atau melewatkan syarat "minimal 2 tumbler".'
+  },
+  {
+    id: 'mtk-5', mapel: 'MTK', kategori: 'Bilangan',
+    judul: '5. Kelipatan, Faktor, KPK, dan FPB',
+    soalTerkait: 'No. 12, 13, 14', level: ['M', 'R', 'EA'],
+    svg: null,
+    ringkas: 'Membedakan masalah jadwal berulang bersamaan (KPK) dan masalah pembagian barang sama banyak tanpa sisa (FPB), termasuk penentuan tanggal pertemuan.',
+    kataKunci: [
+      { k: 'bersama-sama lagi / tiap ... hari', arti: 'Pasti menggunakan KPK (kelipatan persekutuan terkecil)' },
+      { k: 'sama banyak / paket / tanpa sisa', arti: 'Pasti menggunakan FPB (faktor persekutuan terbesar)' },
+      { k: 'jumlah paket terbanyak', arti: 'Nilainya = hasil FPB' },
+      { k: 'isi tiap paket', arti: 'Bagi jumlah masing-masing barang dengan FPB' }
+    ],
+    poin: [
+      '<strong>KPK (Faktorisasi Prima):</strong> Kalikan <strong>semua</strong> faktor prima; jika sama, ambil <strong>pangkat terbesar</strong>. Contoh: <code>4=2², 6=2×3 → KPK = 2²×3 = 12</code>.',
+      '<strong>FPB (Faktorisasi Prima):</strong> Kalikan <strong>hanya</strong> faktor prima yang <strong>sama</strong> dengan <strong>pangkat terkecil</strong>. Contoh: <code>24=2³×3, 36=2²×3², 48=2⁴×3 → FPB = 2²×3 = 12</code>.',
+      '<strong>Kalender/Tanggal bersama:</strong> <code>Tanggal awal + KPK</code>. Ingat jumlah hari bulan: Jan/Mar/Mei/Jul/Agu/Okt/Des = 31 hari; Apr/Jun/Sep/Nov = 30 hari; Feb = 28 (kabisat 29).'
+    ],
+    contoh: '24 pensil, 36 penghapus, 48 buku dibagi rata → FPB = <strong>12 paket</strong>. Isi tiap paket: 2 pensil, 3 penghapus, 4 buku (total 9 barang).',
+    tips: 'Untuk soal perubahan jadwal (EA), hitung dulu jadwal pertemuan normalnya, lalu catat mulai tanggal berapa perubahan berlaku.',
+    jebakan: 'Tertukar antara KPK dan FPB! Ingat trik: <strong>K</strong>PK untuk <strong>K</strong>apan bertemu; <strong>F</strong>PB untuk <strong>F</strong>ungsi membagi/paket.'
+  },
+  {
+    id: 'mtk-6', mapel: 'MTK', kategori: 'Geometri & Pengukuran',
+    judul: '6. Bangun Datar (Keliling & Luas)',
+    soalTerkait: 'No. 15, 16, 17', level: ['U', 'R', 'EA'],
+    svg: 'bangunDatar',
+    ringkas: 'Menghitung keliling dan luas persegi, persegi panjang, segitiga, segi banyak, denah gabungan, hingga jumlah ubin dan pilihan biaya paling ekonomis.',
+    kataKunci: [
+      { k: 'keliling / pagar / pita tepi', arti: 'Jumlahkan seluruh sisi luar bangun (satuan: cm atau m)' },
+      { k: 'luas / keramik / rumput / lantai', arti: 'Gunakan rumus luas (satuan: cm² atau m²)' },
+      { k: 'banyak ubin dibutuhkan', arti: 'Luas ruangan ÷ Luas 1 ubin (samakan satuan dulu!)' },
+      { k: 'paling ekonomis / hemat', arti: 'Hitung Jumlah ubin × Harga per ubin untuk tiap pilihan, pilih terkecil' }
+    ],
+    poin: [
+      '<strong>Persegi:</strong> <code>K = 4 × s</code> | <code>L = s × s</code>',
+      '<strong>Persegi panjang:</strong> <code>K = 2 × (p + l)</code> | <code>L = p × l</code>',
+      '<strong>Segitiga:</strong> <code>K = a + b + c</code> | <code>L = ½ × a × t</code> (alas & tinggi selalu tegak lurus)',
+      '<strong>Denah gabungan (huruf L/T):</strong> Potong menjadi 2 persegi panjang sederhana, hitung luas masing-masing lalu jumlahkan.',
+      '<strong>Konversi satuan luas:</strong> <code>1 m² = 10.000 cm²</code> (karena 100 cm × 100 cm).'
+    ],
+    contoh: 'Lantai 6 m × 4 m (<code>600×400 = 240.000 cm²</code>). Ubin 50×50 cm (<code>2.500 cm²</code>) → 96 ubin × Rp20.000 = <strong>Rp1.920.000</strong> (lebih hemat dari ubin 40×40 cm Rp2.100.000).',
+    tips: 'Pada soal ubin, selalu ubah ukuran meter ke sentimeter terlebih dahulu sebelum mengalikan panjang × lebar.',
+    jebakan: 'Jangan membagi meter dengan sentimeter secara langsung (<code>6 ÷ 50</code> salah!), harus <code>600 ÷ 50 = 12</code>!'
+  },
+  {
+    id: 'mtk-7', mapel: 'MTK', kategori: 'Geometri & Pengukuran',
+    judul: '7. Bangun Ruang (Kubus & Balok)',
+    soalTerkait: 'No. 18, 19, 20', level: ['U', 'M', 'R'],
+    svg: 'bangunRuang',
+    ringkas: 'Menghitung volume kubus, balok, kapasitas muat kardus, serta tinggi air akhir pada akuarium/bak mandi yang ditambah atau dikurangi air.',
+    kataKunci: [
+      { k: 'volume / isi penuh / muat', arti: 'Kubus: s × s × s | Balok: p × l × t' },
+      { k: 'liter / dm³', arti: '1 liter = 1 dm³ = 1.000 cm³ (dibagi 1.000 dari cm³)' },
+      { k: 'kapasitas muat kardus kecil', arti: 'Volume kardus besar ÷ Volume 1 kardus kecil' },
+      { k: 'ketinggian air akhir', arti: 'Total volume air (cm³) ÷ (panjang × lebar alas)' }
+    ],
+    poin: [
+      '<strong>Volume Kubus:</strong> <code>V = s³ = s × s × s</code>.',
+      '<strong>Volume Balok:</strong> <code>V = p × l × t</code>. Jika hanya terisi sebagian setinggi <code>t_air</code>, pakai <code>V_air = p × l × t_air</code>.',
+      '<strong>Langkah soal penambahan air:</strong> (1) Hitung volume awal → (2) Samakan ke liter/cm³ → (3) Tambahkan volume baru → (4) Bagi dengan luas alas (<code>p × l</code>) untuk mendapat tinggi akhir.',
+      '<strong>Cek meluap:</strong> Bandingkan <code>t_akhir</code> dengan tinggi akuarium; jika lebih kecil, tidak meluap.'
+    ],
+    contoh: 'Akuarium 50×40×50 cm berisi air setinggi 20 cm → <code>V_awal = 40.000 cm³ = 40 L</code>. Tambah 30 L → <code>70 L = 70.000 cm³</code>. Tinggi akhir = <code>70.000 ÷ (50×40) = 35 cm</code>.',
+    tips: 'Simpan rumus cepat: <strong>Luas alas = p × l</strong> dan <strong>t_air = Volume air ÷ Luas alas</strong>.',
+    jebakan: 'Lupa mengubah satuan <em>liter</em> ke <em>cm³</em> (mengali 1.000) saat menambah volume air ke akuarium!'
+  },
+  {
+    id: 'mtk-8', mapel: 'MTK', kategori: 'Geometri & Pengukuran',
+    judul: '8. Visualisasi Ruang (Tampak Depan, Atas, Samping)',
+    soalTerkait: 'No. 21, 22', level: ['U', 'R'],
+    svg: 'visualisasiKubus',
+    ringkas: 'Membaca proyeksi 2 dimensi (tampak depan, atas, samping) dari susunan kubus satuan 3D serta menghitung jumlah kubus maksimum dan minimum penyusunnya.',
+    kataKunci: [
+      { k: 'tampak atas', arti: 'Peta alas/lantai dasar: menunjukkan petak mana yang ada kubusnya' },
+      { k: 'tampak depan', arti: 'Tinggi paling tinggi di tiap KOLOM (kiri → kanan)' },
+      { k: 'tampak samping', arti: 'Tinggi paling tinggi di tiap BARIS (depan → belakang)' },
+      { k: 'maksimum / minimum', arti: 'Maks: isi tiap petak setinggi mungkin; Min: isi seperlunya sesuai tampak depan & samping' }
+    ],
+    poin: [
+      '<strong>Langkah jitu:</strong> Gambar petak grid sesuai <strong>Tampak Atas</strong>, lalu tulis angka tinggi tumpukan kubus di setiap petaknya.',
+      '<strong>Jumlah kubus maksimum:</strong> Isi setiap petak dengan angka tertinggi yang masih sesuai dengan tampak depan dan tampak samping.',
+      '<strong>Jumlah kubus minimum:</strong> Pastikan setiap kolom punya minimal 1 petak setinggi tampak depan, dan setiap baris punya minimal 1 petak setinggi tampak samping; sisanya isi 1 (selama petak ada di tampak atas).'
+    ],
+    contoh: 'Tampak atas 2×2, tampak depan semua 2, tampak samping semua 2 → Maksimum = <code>2+2+2+2 = 8 kubus</code>. Minimum (pola diagonal) = <code>2+1+1+2 = 6 kubus</code>.',
+    tips: 'Jangan pernah mengira kubus boleh "melayang" — setiap petak pada tampak atas minimal berisi <strong>1 kubus</strong>.',
+    jebakan: 'Mengira jumlah kubus minimum selalu sama dengan banyaknya petak alas (mis. 4 kubus padahal tinggi 2 tidak terpenuhi di semua baris/kolom).'
+  },
+  {
+    id: 'mtk-9', mapel: 'MTK', kategori: 'Geometri & Pengukuran',
+    judul: '9. Konversi Satuan & Kecepatan',
+    soalTerkait: 'No. 23, 24, 25, 26', level: ['U', 'M', 'R'],
+    svg: 'tanggaSatuan',
+    ringkas: 'Konversi panjang, berat, volume, dan waktu dalam konteks resep/jarak sekolah, serta perhitungan kecepatan rata-rata dan selisih waktu tiba dua perjalanan.',
+    kataKunci: [
+      { k: 'km → m | kg → g | l → ml', arti: 'Semuanya dikali 1.000 (turun 3 tangga)' },
+      { k: 'kecepatan rata-rata (K)', arti: 'K = Jarak (J) ÷ Waktu (W)' },
+      { k: 'waktu tempuh (W)', arti: 'W = Jarak (J) ÷ Kecepatan (K)' },
+      { k: 'siapa tiba lebih dahulu', arti: 'Waktu tiba = Jam berangkat + W (+ waktu istirahat jika ada), lalu bandingkan' }
+    ],
+    poin: [
+      '<strong>Panjang:</strong> <code>1 km = 1.000 m</code> | <code>1 m = 100 cm = 1.000 mm</code>.',
+      '<strong>Berat:</strong> <code>1 kg = 1.000 g</code> | <code>1 g = 1.000 mg</code>.',
+      '<strong>Volume:</strong> <code>1 kl = 1.000 l</code> | <code>1 l = 1.000 ml</code>.',
+      '<strong>Waktu desimal:</strong> <code>15 menit = 0,25 jam</code> | <code>30 menit = 0,5 jam</code> | <code>45 menit = 0,75 jam</code> | <code>0,8 jam = 0,8 × 60 = 48 menit</code>.'
+    ],
+    contoh: 'Jarak 120 km ditempuh 2 jam 30 menit (2,5 jam) → Kecepatan = <code>120 ÷ 2,5 = 48 km/jam</code>.',
+    tips: 'Pada soal dua pelari/sepeda berbeda jam berangkat, buat tabel kecil berisi: <em>Berangkat | Jarak | Kecepatan | Lama | Jam Tiba</em>.',
+    jebakan: 'Menulis 2 jam 30 menit sebagai <code>2,3 jam</code>! Yang benar adalah <strong>2,5 jam</strong> (karena 30 ÷ 60 = 0,5).'
+  },
+  {
+    id: 'mtk-10', mapel: 'MTK', kategori: 'Geometri & Pengukuran',
+    judul: '10. Sudut dan Penaksiran Ukuran',
+    soalTerkait: 'No. 27, 28', level: ['M'],
+    svg: 'sudutJam',
+    ringkas: 'Menentukan jenis dan besar sudut terkecil pada posisi jarum jam atau kemiringan atap, serta menaksir ukuran benda nyata dibanding benda acuan.',
+    kataKunci: [
+      { k: '1 angka pada jam', arti: '360° ÷ 12 = 30° per selisih angka' },
+      { k: 'sudut terkecil', arti: 'Harus ≤ 180°. Jika hasil > 180°, kurangkan dari 360°' },
+      { k: 'lancip / siku-siku / tumpul', arti: 'Lancip < 90° | Siku-siku = 90° | Tumpul 90°–180°' },
+      { k: 'taksiran perbandingan', arti: 'Kalikan pecahan/lipatan dengan tinggi benda acuan (mis. pintu ≈ 2 m)' }
+    ],
+    poin: [
+      '<strong>Cara cepat sudut jam tepat:</strong> Hitung selisih angka jarum pendek & panjang, lalu kalikan <code>30°</code>.',
+      '<strong>Contoh jam tepat:</strong> <code>01.00 = 30°</code> | <code>02.00 = 60°</code> | <code>03.00 = 90°</code> | <code>04.00 = 120°</code> | <code>05.00 = 150°</code> | <code>06.00 = 180°</code>.',
+      '<strong>Penaksiran:</strong> Bandingkan tinggi benda (lemari, pohon, tiang) terhadap tinggi acuan seperti pintu kelas (umumnya ~2 m).'
+    ],
+    contoh: 'Jika pintu ≈ 2 m dan lemari setinggi 3/4 pintu, taksiran lemari = <code>3/4 × 2 m = 1,5 m</code>. Tiang setinggi 4× pintu ≈ <code>8 m</code>.',
+    tips: 'Pada soal pukul 08.00, selisih searah jarum jam = 8 (240°), tetapi sudut <strong>terkecilnya</strong> adalah <code>360° - 240° = 120°</code>.',
+    jebakan: 'Lupa bahwa sudut terkecil antara dua jarum jam tidak pernah lebih besar dari 180°.'
+  },
+  {
+    id: 'mtk-11', mapel: 'MTK', kategori: 'Data & Statistik',
+    judul: '11. Tabel Frekuensi, Piktogram & Diagram Batang',
+    soalTerkait: 'No. 29, 30', level: ['U', 'R'],
+    svg: 'diagramBatang',
+    ringkas: 'Membaca, membandingkan, dan menyimpulkan data dari tabel jadwal, tabel frekuensi survei, piktogram berskala, serta diagram batang tegak/mendatar.',
+    kataKunci: [
+      { k: 'terbanyak / modus', arti: 'Cari nilai frekuensi atau batang yang paling tinggi' },
+      { k: 'selisih dua kategori', arti: 'Nilai yang lebih besar − nilai yang lebih kecil' },
+      { k: 'piktogram berskala', arti: 'Wajib kalikan banyak gambar × nilai 1 gambar di keterangan' },
+      { k: 'total / keseluruhan', arti: 'Jumlahkan seluruh nilai kategori pada tabel/diagram' }
+    ],
+    poin: [
+      '<strong>Tabel frekuensi:</strong> Catat nilai tertinggi, terendah, total data, dan selisihnya terlebih dahulu.',
+      '<strong>Piktogram:</strong> Jangan pernah menghitung 1 gambar = 1 orang sebelum membaca legenda (mis. 1 gambar = 5 atau 10 siswa).',
+      '<strong>Diagram batang:</strong> Perhatikan kelipatan skala pada sumbu tegak/mendatar (mis. loncat 5, 10, atau 20).'
+    ],
+    contoh: 'Diagram: Cerita 25, Sains 35, Sejarah 20, Komik 30. Total = <code>110 buku</code>. Selisih Sains & Sejarah = <code>35 - 20 = 15 buku</code>.',
+    tips: 'Untuk soal PG Kompleks, periksa satu per satu kata <em>lebih banyak</em>, <em>paling sedikit</em>, dan <em>total keseluruhan</em>.',
+    jebakan: 'Mengira selisih itu dijumlahkan! Ingat: <strong>selisih selalu dikurang</strong> (besar − kecil).'
+  },
+
+  // BAHASA INDONESIA
+  {
+    id: 'bin-1', mapel: 'BIN', kategori: 'Teks Informasi',
+    judul: '1. Teknologi Biopori (Sebab–Akibat & Fakta Tersurat)',
+    soalTerkait: 'No. 1, 3, 5', level: ['U', 'R'],
+    svg: 'biopori',
+    ringkas: 'Memahami hubungan sebab–akibat antarparagraf, membedakan fakta tersurat yang tertulis jelas di teks, dan memprediksi dampak jika prosedur diubah.',
+    kataKunci: [
+      { k: 'mengapa / alasan / akibat', arti: 'Cari kata hubung sebab–akibat: karena, sehingga, mengakibatkan' },
+      { k: 'fakta tersurat', arti: 'Cari kalimat yang PERSIS tertulis di dalam bacaan (tanpa menebak)' },
+      { k: 'jika prosedur tidak dilakukan', arti: 'Balikkan akibat normalnya (mis. tanpa sampah organik → cacing tidak datang)' },
+      { k: 'berkelanjutan', arti: 'Manfaatnya berlangsung terus-menerus karena proses alami berulang' }
+    ],
+    poin: [
+      '<strong>Rantai sebab–akibat biopori:</strong> Sampah organik dimasukkan ke lubang → memancing cacing & mikroorganisme → membentuk pori-pori/rongga alami → air hujan cepat meresap → genangan air berkurang.',
+      '<strong>Fakta tersurat:</strong> Cukup cocokkan pernyataan soal dengan kalimat asli dalam bacaan.',
+      '<strong>Prediksi dampak:</strong> Bayangkan satu tahap prosedur dihilangkan; dampak yang paling logis adalah tahap berikutnya tidak berjalan optimal.'
+    ],
+    contoh: 'Jika lubang dibiarkan kosong tanpa sampah organik, cacing tidak tertarik datang sehingga rongga peresapan tidak terbentuk maksimal.',
+    tips: 'Tandai paragraf 1 (masalah) dan paragraf 3 (solusi), lalu gabungkan keduanya dalam 1 kalimat logis.',
+    jebakan: 'Memilih opsi yang terdengar baik tetapi <strong>tidak pernah disebut</strong> atau bertentangan dengan bacaan (mis. mengisi lubang dengan pecahan kaca).'
+  },
+  {
+    id: 'bin-2', mapel: 'BIN', kategori: 'Teks Informasi',
+    judul: '2. Panel Surya (Polisemi, Istilah Teknis & Melengkapi Teks)',
+    soalTerkait: 'No. 6, 7, 9', level: ['U', 'M', 'EA'],
+    svg: 'panelSurya',
+    ringkas: 'Menguasai makna kontekstual kata polisemi (satu kata banyak makna), fungsi istilah teknis sistem PLTS, serta memilih istilah tepat untuk melengkapi paragraf rumpang.',
+    kataKunci: [
+      { k: 'makna kontekstual / polisemi', arti: 'Tentukan arti berdasarkan KALIMAT sekitar, bukan arti umum sehari-hari' },
+      { k: 'arus (listrik)', arti: 'Aliran muatan listrik (bukan aliran sungai/laut)' },
+      { k: 'beban (listrik)', arti: 'Perangkat pemakai daya listrik seperti lampu/kipas (bukan barang berat)' },
+      { k: 'pasokan malam hari (rumpang)', arti: 'Kata kunci logis: baterai penyimpan daya & inverter DC→AC' }
+    ],
+    poin: [
+      '<strong>Sel fotovoltaik:</strong> Komponen panel surya yang mengubah cahaya matahari menjadi listrik arus searah (DC).',
+      '<strong>Inverter:</strong> Alat yang mengubah listrik arus searah (DC) menjadi arus bolak-balik (AC) agar bisa dipakai perangkat rumah tangga.',
+      '<strong>Emisi karbon:</strong> Gas buang hasil pembakaran bahan bakar fosil yang memicu pemanasan global.',
+      '<strong>Baterai/aki surya:</strong> Menyimpan energi listrik di siang hari untuk dipakai saat malam atau mendung.'
+    ],
+    contoh: 'Kalimat rumpang tentang kestabilan listrik malam hari paling tepat dilengkapi dengan <strong>baterai penyimpan daya</strong> dan <strong>inverter</strong>.',
+    tips: 'Uji kata pilihanmu dengan memasukkannya langsung ke kalimat rumpang lalu baca ulang—apakah kalimat menjadi masuk akal?',
+    jebakan: 'Terburu-buru memilih arti pertama kata polisemi yang paling sering didengar (mis. mengartikan <em>arus</em> selalu sebagai air sungai).'
+  },
+  {
+    id: 'bin-3', mapel: 'BIN', kategori: 'Teks Informasi',
+    judul: '3. Ancaman Mikroplastik (Alur, Ikhtisar & Ide Pokok)',
+    soalTerkait: 'No. 10, 11, 13, 14', level: ['U', 'M', 'R', 'EA'],
+    svg: 'mikroplastik',
+    ringkas: 'Menyusun urutan proses berurutan, merumuskan ikhtisar (ringkasan) utuh antarparagraf tanpa distorsi fakta, menyimpulkan ide pokok tersirat, dan mengidentifikasi tujuan penulis.',
+    kataKunci: [
+      { k: 'urutan tahap / rekonstruksi alur', arti: 'Ikuti penanda waktu: mula-mula → terurai → menjadi kecil → dampak puncak' },
+      { k: 'ikhtisar / ringkasan utuh', arti: 'WAJIB memuat gagasan utama SEMUA paragraf tanpa menambah opini/fakta baru' },
+      { k: 'ide pokok tersirat', arti: 'Cari 1 payung kalimat yang merangkum seluruh isi paragraf tersebut' },
+      { k: 'tujuan penulis', arti: 'Teks informasi = mengedukasi/menjelaskan/meningkatkan kesadaran pembaca' }
+    ],
+    poin: [
+      '<strong>Tahap fragmentasi:</strong> Sampah plastik besar → terkena panas matahari & ombak → pecah menjadi partikel &lt; 5 mm (mikroplastik) → tertelan biota laut → masuk ke rantai makanan manusia.',
+      '<strong>Syarat ikhtisar bebas distorsi:</strong> Tidak menggunakan kata berlebihan (<em>semua, pasti punah, tidak perlu</em>) yang tidak sesuai dengan isi teks.',
+      '<strong>Membedakan ide pokok vs kalimat penjelas:</strong> Ide pokok bersifat umum dan didukung oleh kalimat-kalimat lain.'
+    ],
+    contoh: 'Paragraf 1 (sumber plastik) + 2 (bahaya bagi ikan/manusia) + 3 (kurangi plastik sekali pakai) → Ikhtisar tepat harus menyatukan ketiganya.',
+    tips: 'Coret opsi ikhtisar yang hanya membahas 1 paragraf atau yang melebih-lebihkan fakta ("semua ikan sudah mati").',
+    jebakan: 'Tertarik pada opsi yang menyalin 1 kalimat menarik saja sebagai ikhtisar, padahal itu hanya bagian kecil bacaan.'
+  },
+  {
+    id: 'bin-4', mapel: 'BIN', kategori: 'Teks Eksplanasi & Data',
+    judul: '4. Bank Sampah Sekolah & Evaluasi Data Survei',
+    soalTerkait: 'No. 24, 26, 27, 28', level: ['R', 'EA'],
+    svg: 'surveiSarapan',
+    ringkas: 'Memprediksi dampak jangka panjang penghentian program, menilai kelayakan langkah lokal di sekolah, serta menguji validitas argumen dan bias judul infografik berdasarkan data.',
+    kataKunci: [
+      { k: 'dampak jangka panjang', arti: 'Pikirkan akibat berantai jika kebiasaan buruk terus berlanjut (polusi, kesehatan, timbunan)' },
+      { k: 'kelayakan implementasi lokal', arti: 'Pilih langkah realistis yang sanggup dijalankan warga SD' },
+      { k: 'validitas argumen', arti: 'Cocokkan klaim teks langsung dengan angka persentase di tabel/grafik' },
+      { k: 'bias / generalisasi judul', arti: 'Waspadai kata mutlak: SELURUH / SEMUA / PASTI bila data tidak 100%' }
+    ],
+    poin: [
+      '<strong>Dampak penghentian Bank Sampah:</strong> Sampah kembali dibakar → polusi asap & gangguan pernapasan → kehilangan nilai daur ulang/tabungan → timbunan sampah meningkat.',
+      '<strong>Kriteria program sekolah yang layak:</strong> Fasilitas sederhana (tempat sampah terpilah), jadwal rutin masuk akal (sebulan sekali), dan melibatkan guru + perwakilan siswa.',
+      '<strong>Cara memeriksa bias judul:</strong> Jika data menunjukkan 64% sarapan rutin, 26% kadang-kadang, dan 10% tidak sarapan, maka judul "SELURUH SISWA SUDAH SARAPAN" adalah <strong>tidak akurat (bias generalisasi)</strong>.'
+    ],
+    contoh: 'Teks 1 ("sebagian besar rutin sarapan") = <strong>Valid</strong> (64% > 50%). Teks 2 ("tidak ada yang melewatkan sarapan") = <strong>Tidak valid</strong> (ada 10%).',
+    tips: 'Setiap kali melihat kata kuantitas (<em>semua, sebagian besar, hampir tidak ada, seluruh</em>), langsung cek angka tabelnya!',
+    jebakan: 'Tidak menjumlahkan sisa persen (26% + 10% = 36%) sehingga melewatkan bukti ketidakakuratan judul infografik.'
+  },
+  {
+    id: 'bin-5', mapel: 'BIN', kategori: 'Teks Fiksi & Puisi',
+    judul: '5. Unsur Cerita: Tokoh, Latar, Konflik & Alur Campuran',
+    soalTerkait: 'No. 2, 4, 8, 12, 18, 19', level: ['M', 'R'],
+    svg: null,
+    ringkas: 'Menganalisis urutan peristiwa berdasarkan bukti waktu/tempat, ciri & peran tokoh, konotasi kata pembangun suasana, titik balik karakter, dan alur campuran (maju–mundur).',
+    kataKunci: [
+      { k: 'urutan paling logis (misteri)', arti: 'Susun berdasarkan jam/waktu paling awal → bukti fisik → kejadian akhir' },
+      { k: 'konotasi pembangun suasana', arti: 'Kata bernuansa sedih/tegang (muram, sepi) vs hangat/teguh (tulus, lapang)' },
+      { k: 'alur campuran (maju–mundur)', arti: 'Pisahkan adegan masa lalu (kilas balik) & masa kini; kronologi asli selalu mulai dari waktu paling lampau' },
+      { k: 'titik balik (turning point)', arti: 'Ucapan/peristiwa kunci yang langsung mengubah sikap tokoh' }
+    ],
+    poin: [
+      '<strong>Keterkaitan bukti fisik & waktu:</strong> Buat garis waktu sederhana (<code>06.50 → 07.05 → 07.20</code>) untuk mengunci urutan kejadian sebenarnya.',
+      '<strong>Peran tokoh:</strong> Bedakan siapa yang melihat langsung (saksi), siapa yang menemukan petunjuk, dan jangan menuduh tanpa bukti teks.',
+      '<strong>Pergeseran suasana psikologis:</strong> Amati perubahan bahasa tubuh tokoh (mis. menunduk gelisah → tersenyum percaya diri).'
+    ],
+    contoh: 'Cerita dimulai saat Bima di garis finis (C), lalu mengingat latihan sebulan lalu (A) dan sepatu sobek minggu lalu (B). Kronologi aslinya adalah <strong>A → B → C</strong>.',
+    tips: 'Jangan bingung dengan urutan paragraf! Pada cerita kilas balik, paragraf 1 belum tentu kejadian paling awal.',
+    jebakan: 'Menuduh tokoh bersalah pada soal misteri padahal tidak ada kalimat bukti fisik yang mendukung di dalam kutipan.'
+  },
+  {
+    id: 'bin-6', mapel: 'BIN', kategori: 'Teks Fiksi & Puisi',
+    judul: '6. Amanat, Motivasi Tokoh, Peribahasa & Majas Puisi',
+    soalTerkait: 'No. 15, 16, 17, 20, 21, 22, 23, 25, 29, 30', level: ['U', 'M', 'R', 'EA'],
+    svg: null,
+    ringkas: 'Menyimpulkan pesan moral (amanat), motivasi tersembunyi di balik dialog, alternatif solusi bijak, makna tersirat ucapan, peribahasa sepadan, makna simbolis puisi bermajas, dan apresiasi teknik penceritaan.',
+    kataKunci: [
+      { k: 'amanat / nilai karakter', arti: 'Pelajaran baik dari keputusan tokoh (jujur, tanggung jawab, sportif, peduli)' },
+      { k: 'motivasi tersembunyi', arti: 'Alasan pribadi di balik tindakan/ucapan tokoh (mis. takut kalah, egois)' },
+      { k: 'peribahasa sepadan', arti: 'Tentukan inti situasinya dulu, lalu pasangkan dengan makna peribahasa' },
+      { k: 'makna simbolis / majas puisi', arti: 'Makna KIASAN (tidak harfiah). Contoh: "jendela dunia" = membuka wawasan' }
+    ],
+    poin: [
+      '<strong>Peribahasa yang sering keluar:</strong> <em>Pagar makan tanaman</em> (orang yang dipercaya justru merugikan) | <em>Bagai air di daun talas</em> (tidak tetap pendirian) | <em>Besar pasak daripada tiang</em> (pengeluaran lebih besar dari pemasukan) | <em>Sedikit demi sedikit lama-lama menjadi bukit</em> (menabung/tekun).',
+      '<strong>Dilema moral & sportivitas:</strong> Selalu pilih solusi yang menghormati kejujuran dan aturan lomba meski melibatkan sahabat sendiri.',
+      '<strong>Apresiasi teknik penceritaan:</strong> Penulis memakai detail tindakan emosional (hening, mata berkaca-kaca, pelukan) agar pembaca haru tanpa perlu menggurui.'
+    ],
+    contoh: 'Pengurus kelas memakai uang kas untuk jajan pribadi → paling tepat diibaratkan <strong>pagar makan tanaman</strong>.',
+    tips: 'Saat menilai tindakan tokoh (soal PGK kritis), pisahkan antara <em>niat baik</em> dan <em>cara yang salah</em> agar jawabanmu adil dan objektif.',
+    jebakan: 'Mengartikan larik puisi bermajas secara harfiah/apa adanya (mis. mengira "membawa ke benua jauh" berarti berjalan kaki ke luar negeri).'
+  }
+];
+
+// =========================================================
+// BANK SOAL LATIHAN LENGKAP (30 MTK + 30 BIN = 60 BUTIR)
+// SESUAI DISTRIBUSI KISI-KISI TKA SD 2027 SDN KALIANCAR
+// =========================================================
+const SOAL_DATA = [
+  // ================= MATEMATIKA (30 SOAL) =================
+  {
+    id: 'MTK-1', no: 1, mapel: 'MTK', materi: 'Pecahan senilai', solo: 'U', diff: 'Mudah', type: 'PG',
+    svg: 'pecahanBar',
+    q: 'Perhatikan model pita pecahan di atas. Satu pecahan yang senilai dengan bagian daerah yang diarsir adalah ....',
+    opts: ['6/16', '5/16', '6/12', '4/8'],
+    ans: 0,
+    exp: 'Daerah yang diarsir adalah 3 dari 8 bagian = 3/8. Kalikan pembilang dan penyebut dengan 2 → 6/16.'
+  },
+  {
+    id: 'MTK-2', no: 2, mapel: 'MTK', materi: 'Pecahan senilai', solo: 'M', diff: 'Sedang', type: 'PGK',
+    svg: 'pecahanSenilai',
+    q: 'Pilih semua pernyataan pasangan pecahan senilai yang BENAR! (Jawaban benar lebih dari satu)',
+    opts: ['2/3 senilai dengan 6/9', '3/4 senilai dengan 9/16', '4/5 senilai dengan 12/15', '1/2 senilai dengan 5/10'],
+    ans: [0, 2, 3],
+    exp: '2/3 = 6/9 (×3, benar); 3/4 ≠ 9/16 (seharusnya 12/16, salah); 4/5 = 12/15 (×3, benar); 1/2 = 5/10 (×5, benar).'
+  },
+  {
+    id: 'MTK-3', no: 3, mapel: 'MTK', materi: 'Pecahan, desimal, persen', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Bentuk pecahan paling sederhana dari 65% adalah ....',
+    opts: ['13/20', '65/10', '13/25', '6/10'],
+    ans: 0,
+    exp: '65% = 65/100. Bagi pembilang dan penyebut dengan FPB(65,100) = 5 → 13/20.'
+  },
+  {
+    id: 'MTK-4', no: 4, mapel: 'MTK', materi: 'Pecahan, desimal, persen', solo: 'M', diff: 'Sedang', type: 'PG',
+    q: 'Daftar diskon di empat toko adalah sebagai berikut: Toko A 0,35; Toko B 3/8; Toko C 30%; Toko D 2/5. Urutan diskon dari yang terkecil hingga terbesar adalah ....',
+    opts: ['Toko C, Toko A, Toko B, Toko D', 'Toko C, Toko B, Toko A, Toko D', 'Toko A, Toko C, Toko B, Toko D', 'Toko C, Toko A, Toko D, Toko B'],
+    ans: 0,
+    exp: 'Ubah ke persen: A = 35%, B = 37,5%, C = 30%, D = 40%. Urutan terkecil ke terbesar: C (30%), A (35%), B (37,5%), D (40%).'
+  },
+  {
+    id: 'MTK-5', no: 5, mapel: 'MTK', materi: 'Pecahan, desimal, persen', solo: 'R', diff: 'Sedang', type: 'BS',
+    q: 'Hasil survei minuman favorit 40 siswa menunjukkan: 1/4 memilih jus jeruk, 0,4 memilih susu cokelat, dan 35% memilih teh manis. Tentukan Benar (B) atau Salah (S) setiap pernyataan!',
+    stmts: [
+      { t: 'Banyak siswa yang memilih susu cokelat adalah yang paling banyak.', a: true },
+      { t: 'Porsi siswa pemilih teh manis lebih sedikit daripada pemilih jus jeruk.', a: false },
+      { t: 'Gabungan pemilih jus jeruk dan teh manis mencapai 60% dari seluruh siswa.', a: true }
+    ],
+    exp: 'Jus jeruk = 25% (10 siswa), Susu cokelat = 40% (16 siswa), Teh manis = 35% (14 siswa). Maka (1) Benar, (2) Salah (35% > 25%), (3) Benar (25%+35%=60%).'
+  },
+  {
+    id: 'MTK-6', no: 6, mapel: 'MTK', materi: 'Operasi pecahan', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Ayah memiliki 2/3 liter cat putih dan membeli lagi 1/6 liter. Total cat putih Ayah sekarang adalah ....',
+    opts: ['5/6 liter', '3/9 liter', '1/2 liter', '4/6 liter'],
+    ans: 0,
+    exp: '2/3 + 1/6 = 4/6 + 1/6 = 5/6 liter.'
+  },
+  {
+    id: 'MTK-7', no: 7, mapel: 'MTK', materi: 'Operasi pecahan', solo: 'M', diff: 'Sedang', type: 'PG',
+    q: 'Sebuah resep kue membutuhkan 3/4 kg tepung untuk 1 loyang. Jika Ibu membuat 4 loyang kue, banyak tepung yang diperlukan adalah ....',
+    opts: ['3 kg', '2 1/4 kg', '3 1/4 kg', '4 kg'],
+    ans: 0,
+    exp: '4 × 3/4 = 12/4 = 3 kg tepung.'
+  },
+  {
+    id: 'MTK-8', no: 8, mapel: 'MTK', materi: 'Operasi pecahan', solo: 'R', diff: 'Sukar', type: 'PGK',
+    q: 'Rani memiliki pita sepanjang 5 meter. Ia memotong 3 potong masing-masing 3/4 meter untuk hiasan, lalu sisa pita diberikan kepada 2 adiknya sama panjang. Pilih semua pernyataan yang BENAR!',
+    opts: [
+      'Total pita yang dipakai untuk hiasan adalah 2 1/4 meter.',
+      'Sisa pita sebelum dibagikan adalah 2 3/4 meter.',
+      'Setiap adik Rani menerima pita sepanjang 1 3/8 meter.',
+      'Sisa pita Rani lebih pendek dari pita hiasan.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'Hiasan = 3 × 3/4 = 9/4 = 2 1/4 m. Sisa = 5 - 9/4 = 11/4 = 2 3/4 m. Dibagi 2 adik = (11/4) ÷ 2 = 11/8 = 1 3/8 m. Jadi (1),(2),(3) benar.'
+  },
+  {
+    id: 'MTK-9', no: 9, mapel: 'MTK', materi: 'Operasi bilangan cacah', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'SD Negeri Kaliancar memiliki 6 kotak buku tulis. Setiap kotak berisi 24 buku. Jika 38 buku dibagikan kepada siswa berprestasi, sisa buku tulis sekarang adalah ....',
+    opts: ['106 buku', '116 buku', '144 buku', '98 buku'],
+    ans: 0,
+    exp: '(6 × 24) - 38 = 144 - 38 = 106 buku.'
+  },
+  {
+    id: 'MTK-10', no: 10, mapel: 'MTK', materi: 'Operasi bilangan cacah', solo: 'R', diff: 'Sedang', type: 'PG',
+    q: 'Budi membeli 3 pack pulpen seharga Rp18.000/pack dan 5 buku gambar seharga Rp6.500/buah. Jika Budi membayar dengan 2 lembar uang Rp50.000, uang kembalian yang diterimanya adalah ....',
+    opts: ['Rp13.500', 'Rp14.500', 'Rp12.500', 'Rp86.500'],
+    ans: 0,
+    exp: 'Total belanja = (3×18.000) + (5×6.500) = 54.000 + 32.500 = Rp86.500. Kembalian = 100.000 - 86.500 = Rp13.500.'
+  },
+  {
+    id: 'MTK-11', no: 11, mapel: 'MTK', materi: 'Operasi bilangan cacah', solo: 'EA', diff: 'Sukar', type: 'PGK',
+    q: 'Panitia pentas kelas memiliki anggaran tepat Rp150.000 untuk membeli hadiah: Buku (Rp15.000/buah) dan Tumbler (Rp25.000/buah). Minimal harus ada 2 tumbler. Pilih kombinasi yang TIDAK melebihi anggaran dan paling efisien!',
+    opts: [
+      '2 tumbler dan 6 buku (total Rp140.000)',
+      '3 tumbler dan 5 buku (total Rp150.000)',
+      '4 tumbler dan 4 buku (total Rp160.000)',
+      '6 tumbler dan 0 buku (total Rp150.000)'
+    ],
+    ans: [1, 3],
+    exp: '(3×25.000)+(5×15.000) = 75.000+75.000 = Rp150.000 (pas). (6×25.000) = Rp150.000 (pas). Opsi 1 menyisakan Rp10.000, opsi 3 melebihi anggaran.'
+  },
+  {
+    id: 'MTK-12', no: 12, mapel: 'MTK', materi: 'Kelipatan, faktor, KPK, FPB', solo: 'M', diff: 'Sedang', type: 'PG',
+    q: 'Dina berlatih renang setiap 4 hari sekali, sedangkan Sinta setiap 6 hari sekali. Jika hari ini mereka berlatih bersama, berapa hari lagi mereka akan berlatih bersama untuk pertama kalinya?',
+    opts: ['12 hari', '24 hari', '10 hari', '2 hari'],
+    ans: 0,
+    exp: 'Gunakan KPK(4, 6). 4 = 2², 6 = 2×3 → KPK = 2²×3 = 12 hari.'
+  },
+  {
+    id: 'MTK-13', no: 13, mapel: 'MTK', materi: 'Kelipatan, faktor, KPK, FPB', solo: 'R', diff: 'Sedang', type: 'BS',
+    q: 'Bu Guru menyiapkan 24 pensil, 36 penghapus, dan 48 buku untuk dibuat paket hadiah sama banyak tanpa sisa. Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Jumlah paket terbanyak yang dapat dibuat adalah 12 paket.', a: true },
+      { t: 'Setiap paket berisi 3 pensil dan 4 buku.', a: false },
+      { t: 'Total isi barang dalam setiap paket adalah 9 buah.', a: true }
+    ],
+    exp: 'FPB(24, 36, 48) = 12 paket. Isi tiap paket: 2 pensil, 3 penghapus, 4 buku (total 9 barang). Maka (1) Benar, (2) Salah, (3) Benar.'
+  },
+  {
+    id: 'MTK-14', no: 14, mapel: 'MTK', materi: 'Kelipatan, faktor, KPK, FPB', solo: 'EA', diff: 'Sukar', type: 'PGK',
+    q: 'Jadwal piket perpustakaan: Ani tiap 3 hari, Bima tiap 4 hari, Cita tiap 6 hari. Mereka piket bersama tanggal 1 Maret. Mulai minggu berikutnya, Ani berubah menjadi tiap 4 hari. Jika kondisi normal tanpa perubahan, kapan mereka bertemu? Pilih pernyataan yang BENAR!',
+    opts: [
+      'Tanpa perubahan jadwal, mereka piket bersama lagi pada 13 Maret.',
+      'KPK awal dari 3, 4, dan 6 adalah 12 hari.',
+      'Pertemuan berikutnya jika semua mengikuti KPK awal terjadi pada 25 Maret.',
+      'Jika Ani berubah menjadi 4 hari (sama dengan Bima), pertemuan mereka kembali pada 13 Maret mengikuti KPK(4,6).'
+    ],
+    ans: [0, 1, 2],
+    exp: 'KPK(3,4,6) = 12. 1 Maret + 12 = 13 Maret. + 12 lagi = 25 Maret. Perubahan dimulai minggu berikutnya sehingga jadwal Ani bergeser.'
+  },
+  {
+    id: 'MTK-15', no: 15, mapel: 'MTK', materi: 'Bangun datar', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Sebuah taplak meja berbentuk persegi panjang memiliki panjang 120 cm dan lebar 80 cm. Keliling taplak tersebut adalah ....',
+    opts: ['400 cm', '200 cm', '960 cm', '320 cm'],
+    ans: 0,
+    exp: 'K = 2 × (p + l) = 2 × (120 + 80) = 2 × 200 = 400 cm.'
+  },
+  {
+    id: 'MTK-16', no: 16, mapel: 'MTK', materi: 'Bangun datar', solo: 'R', diff: 'Sukar', type: 'PGK',
+    svg: 'denahGabungan',
+    q: 'Perhatikan denah lantai berbentuk huruf L di atas (Bagian I: 10 m × 8 m; Bagian II: 6 m × 4 m). Pilih semua pernyataan yang BENAR!',
+    opts: [
+      'Luas Bagian I adalah 80 m².',
+      'Luas Bagian II adalah 24 m².',
+      'Total luas lantai tersebut adalah 104 m².',
+      'Jika setiap 1 m² butuh 4 ubin, maka dibutuhkan 400 ubin.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'L1 = 10×8 = 80 m². L2 = 6×4 = 24 m². Total = 104 m². Ubin yang dibutuhkan = 104 × 4 = 416 ubin (opsi 4 salah).'
+  },
+  {
+    id: 'MTK-17', no: 17, mapel: 'MTK', materi: 'Bangun datar', solo: 'EA', diff: 'Sukar', type: 'PG',
+    q: 'Sebuah ruangan berukuran 6 m × 4 m akan dipasang ubin. Pilihan A: ukuran 50 cm × 50 cm harga Rp20.000/ubin. Pilihan B: ukuran 40 cm × 40 cm harga Rp14.000/ubin. Pernyataan yang tepat adalah ....',
+    opts: [
+      'Pilihan A lebih ekonomis (Rp1.920.000 dibanding Rp2.100.000).',
+      'Pilihan B lebih ekonomis (Rp1.920.000 dibanding Rp2.100.000).',
+      'Kedua pilihan memerlukan biaya yang sama.',
+      'Pilihan A membutuhkan lebih banyak ubin daripada Pilihan B.'
+    ],
+    ans: 0,
+    exp: 'Luas ruang = 600×400 = 240.000 cm². Ubin A = 2.500 cm² → 96 ubin × Rp20.000 = Rp1.920.000. Ubin B = 1.600 cm² → 150 ubin × Rp14.000 = Rp2.100.000.'
+  },
+  {
+    id: 'MTK-18', no: 18, mapel: 'MTK', materi: 'Bangun ruang', solo: 'U', diff: 'Mudah', type: 'PG',
+    svg: 'bangunRuang',
+    q: 'Sebuah bak mandi berbentuk balok memiliki panjang 100 cm, lebar 60 cm, dan tinggi 80 cm. Volume penuh bak mandi tersebut dalam liter adalah ....',
+    opts: ['480 liter', '48 liter', '4.800 liter', '240 liter'],
+    ans: 0,
+    exp: 'V = 100 × 60 × 80 = 480.000 cm³. Karena 1 liter = 1.000 cm³, V = 480 liter.'
+  },
+  {
+    id: 'MTK-19', no: 19, mapel: 'MTK', materi: 'Bangun ruang', solo: 'M', diff: 'Sedang', type: 'BS',
+    q: 'Sebuah kardus besar berbentuk balok (80 cm × 40 cm × 40 cm) diisi kardus kecil berbentuk kubus berusuk 20 cm. Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Volume satu kardus kecil adalah 8.000 cm³.', a: true },
+      { t: 'Volume kardus besar adalah 128.000 cm³.', a: true },
+      { t: 'Kardus besar dapat memuat tepat 12 kardus kecil.', a: false }
+    ],
+    exp: 'V_kecil = 20³ = 8.000 cm³. V_besar = 80×40×40 = 128.000 cm³. Kapasitas = 128.000 ÷ 8.000 = 16 kardus kecil.'
+  },
+  {
+    id: 'MTK-20', no: 20, mapel: 'MTK', materi: 'Bangun ruang', solo: 'R', diff: 'Sukar', type: 'PGK',
+    q: 'Akuarium berukuran 50 cm × 40 cm × 50 cm mula-mula berisi air setinggi 20 cm. Kemudian ditambahkan 30 liter air. Pilih semua pernyataan yang BENAR!',
+    opts: [
+      'Volume air mula-mula adalah 40 liter.',
+      'Total volume air setelah ditambah adalah 70 liter.',
+      'Ketinggian air akhir adalah 35 cm.',
+      'Akuarium akan meluap karena air melebihi kapasitas.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'V_awal = 50×40×20 = 40.000 cm³ = 40 L. Ditambah 30 L = 70 L (70.000 cm³). Luas alas = 2.000 cm², maka t_akhir = 70.000 ÷ 2.000 = 35 cm (< 50 cm, tidak meluap).'
+  },
+  {
+    id: 'MTK-21', no: 21, mapel: 'MTK', materi: 'Visualisasi ruang', solo: 'U', diff: 'Mudah', type: 'PG',
+    svg: 'visualisasiKubus',
+    q: 'Berdasarkan gambar susunan kubus di atas, berapa banyak kotak yang terlihat pada gambar "Tampak Atas"?',
+    opts: ['2 kotak mendatar', '3 kotak membentuk L', '1 kotak saja', '4 kotak persegi'],
+    ans: 0,
+    exp: 'Alas susunan hanya terdiri dari 2 kubus berjajar mendatar, sehingga tampak atas memperlihatkan 2 kotak mendatar.'
+  },
+  {
+    id: 'MTK-22', no: 22, mapel: 'MTK', materi: 'Visualisasi ruang', solo: 'R', diff: 'Sukar', type: 'BS',
+    q: 'Suatu tumpukan kubus memiliki tampak atas 2×2. Dari tampak depan terlihat dua kolom masing-masing setinggi 2 kubus, dan dari tampak samping juga dua baris setinggi 2 kubus. Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Jumlah kubus maksimum penyusun bangun tersebut adalah 8 kubus.', a: true },
+      { t: 'Jumlah kubus minimum yang mungkin untuk membentuk pandangan tersebut adalah 4 kubus.', a: false },
+      { t: 'Pada setiap petak alas, tinggi tumpukan tidak boleh melebihi 2 kubus.', a: true }
+    ],
+    exp: 'Maksimum = 2+2+2+2 = 8 kubus. Minimum = diagonal setinggi 2 dan sisanya 1 → 2+1+1+2 = 6 kubus (bukan 4).'
+  },
+  {
+    id: 'MTK-23', no: 23, mapel: 'MTK', materi: 'Satuan', solo: 'U', diff: 'Mudah', type: 'PG',
+    svg: 'tanggaSatuan',
+    q: 'Jarak rumah Dimas ke SD Negeri Kaliancar adalah 2,4 km. Jika dinyatakan dalam satuan meter, jarak tersebut adalah ....',
+    opts: ['2.400 m', '240 m', '24.000 m', '24 m'],
+    ans: 0,
+    exp: '1 km = 1.000 m, maka 2,4 × 1.000 = 2.400 m.'
+  },
+  {
+    id: 'MTK-24', no: 24, mapel: 'MTK', materi: 'Satuan', solo: 'M', diff: 'Sedang', type: 'PGK',
+    q: 'Resep es buah membutuhkan: 1,5 liter air kelapa, 500 ml sirup, dan 0,25 kg gula pasir. Pilih semua pernyataan kesetaraan yang BENAR!',
+    opts: [
+      '1,5 liter air kelapa setara dengan 1.500 ml.',
+      'Total cairan (air kelapa + sirup) adalah 2 liter.',
+      '0,25 kg gula pasir setara dengan 250 gram.',
+      'Total cairan tersebut kurang dari 1.800 ml.'
+    ],
+    ans: [0, 1, 2],
+    exp: '1,5 L = 1.500 ml; 1.500 + 500 = 2.000 ml = 2 L; 0,25 kg = 250 g.'
+  },
+  {
+    id: 'MTK-25', no: 25, mapel: 'MTK', materi: 'Kecepatan', solo: 'M', diff: 'Sedang', type: 'PG',
+    q: 'Sebuah bus menempuh jarak 120 km dari Wonogiri ke Semarang dalam waktu 2 jam 30 menit. Kecepatan rata-rata bus tersebut adalah ....',
+    opts: ['48 km/jam', '50 km/jam', '60 km/jam', '45 km/jam'],
+    ans: 0,
+    exp: '2 jam 30 menit = 2,5 jam. K = J ÷ W = 120 ÷ 2,5 = 48 km/jam.'
+  },
+  {
+    id: 'MTK-26', no: 26, mapel: 'MTK', materi: 'Kecepatan', solo: 'R', diff: 'Sukar', type: 'PG',
+    q: 'Raka bersepeda pukul 07.00 sejauh 12 km dengan kecepatan 12 km/jam tanpa istirahat. Tino berangkat pukul 07.10 menuju tempat yang sama dengan kecepatan 15 km/jam. Siapa yang tiba lebih dahulu dan berapa selisih waktunya?',
+    opts: [
+      'Tino lebih dahulu, selisih 2 menit',
+      'Raka lebih dahulu, selisih 2 menit',
+      'Keduanya tiba bersamaan pukul 08.00',
+      'Tino lebih dahulu, selisih 10 menit'
+    ],
+    ans: 0,
+    exp: 'Raka: W = 12÷12 = 1 jam → tiba 08.00. Tino: W = 12÷15 = 0,8 jam = 48 menit → tiba 07.10 + 48 mnt = 07.58. Tino lebih dulu 2 menit.'
+  },
+  {
+    id: 'MTK-27', no: 27, mapel: 'MTK', materi: 'Sudut dan penaksiran', solo: 'M', diff: 'Sedang', type: 'BS',
+    svg: 'sudutJam',
+    q: 'Perhatikan gambar jam analog di atas. Tentukan Benar (B) atau Salah (S) setiap pernyataan mengenai sudut terkecil yang terbentuk!',
+    stmts: [
+      { t: 'Pada pukul 02.00 terbentuk sudut lancip sebesar 60°.', a: true },
+      { t: 'Pada pukul 03.00 terbentuk sudut siku-siku sebesar 90°.', a: true },
+      { t: 'Pada pukul 05.00 terbentuk sudut terkecil sebesar 120°.', a: false }
+    ],
+    exp: '1 angka = 30°. Pukul 02.00 = 60° (lancip), 03.00 = 90° (siku-siku), 05.00 = 5 × 30° = 150° (bukan 120°).'
+  },
+  {
+    id: 'MTK-28', no: 28, mapel: 'MTK', materi: 'Sudut dan penaksiran', solo: 'M', diff: 'Sedang', type: 'BS',
+    q: 'Tinggi sebuah pintu ruang kelas sekitar 2 meter. Di sebelahnya berdiri sebuah lemari buku yang tingginya hampir sama dengan 3/4 tinggi pintu, serta tiang bendera setinggi sekitar 4 kali tinggi pintu. Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Taksiran tinggi lemari buku tersebut adalah sekitar 1,5 meter.', a: true },
+      { t: 'Taksiran tinggi tiang bendera adalah sekitar 8 meter.', a: true },
+      { t: 'Selisih taksiran tinggi tiang bendera dan pintu adalah 4 meter.', a: false }
+    ],
+    exp: 'Lemari ≈ 3/4 × 2 = 1,5 m. Tiang ≈ 4 × 2 = 8 m. Selisih tiang dan pintu = 8 - 2 = 6 m (bukan 4 m).'
+  },
+  {
+    id: 'MTK-29', no: 29, mapel: 'MTK', materi: 'Tabel dan tabel frekuensi', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Tabel hobi siswa kelas VI: Membaca (8), Olahraga (14), Menggambar (6), Musik (4). Selisih banyak siswa yang gemar Olahraga dan Musik adalah ....',
+    opts: ['10 siswa', '8 siswa', '12 siswa', '18 siswa'],
+    ans: 0,
+    exp: 'Selisih = 14 - 4 = 10 siswa.'
+  },
+  {
+    id: 'MTK-30', no: 30, mapel: 'MTK', materi: 'Piktogram & Diagram batang', solo: 'R', diff: 'Sedang', type: 'PGK',
+    svg: 'diagramBatang',
+    q: 'Perhatikan diagram batang peminjaman buku perpustakaan di atas. Pilih semua kesimpulan yang BENAR!',
+    opts: [
+      'Total seluruh buku yang dipinjam adalah 110 buku.',
+      'Buku Sains dipinjam 15 eksemplar lebih banyak daripada buku Sejarah.',
+      'Buku Komik lebih banyak dipinjam daripada buku Cerita.',
+      'Buku yang paling sedikit dipinjam adalah buku Cerita.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'Total = 25+35+20+30 = 110. Sains-Sejarah = 35-20 = 15. Komik (30) > Cerita (25). Paling sedikit adalah Sejarah (20), bukan Cerita.'
+  },
+
+  // ================= BAHASA INDONESIA (30 SOAL) =================
+  {
+    id: 'BIN-1', no: 1, mapel: 'BIN', materi: 'Teks Informasi: Teknologi Biopori', solo: 'R', diff: 'Sedang', type: 'PG',
+    svg: 'biopori',
+    q: 'Teks (ringkas): "Paragraf 1: Halaman sekolah kerap tergenang saat hujan lebat karena tanah tertutup rapat. Paragraf 3: Lubang biopori diisi sampah organik untuk memancing cacing tanah membuat rongga-rongga kecil." Mengapa pembuatan biopori mampu mengurangi genangan air secara berkelanjutan?',
+    opts: [
+      'Karena aktivitas cacing membentuk rongga tanah alami yang terus mempercepat peresapan air.',
+      'Karena lubang biopori menampung air seperti kolam tanpa perlu meresap ke tanah.',
+      'Karena tanah halaman menjadi lebih keras dan tertutup rapat.',
+      'Karena air hujan menguap lebih cepat ketika terkena sampah organik.'
+    ],
+    ans: 0,
+    exp: 'Hubungan sebab–akibat antarparagraf: sampah organik → cacing membuat rongga → air meresap terus-menerus sehingga genangan berkurang.'
+  },
+  {
+    id: 'BIN-2', no: 2, mapel: 'BIN', materi: 'Teks Fiksi: Misteri Hilangnya Kunci Gudang', solo: 'M', diff: 'Sedang', type: 'PG',
+    q: 'Kutipan: "Pukul 06.50 Budi melihat pintu gudang masih tergembok. Pukul 07.05 Rika meminjam sapu di teras samping gudang dan melihat gantungan kunci terjatuh dekat pot. Pukul 07.20 Pak Penjaga mengumumkan kunci hilang." Urutan peristiwa paling logis sebelum pukul 07.20 adalah ....',
+    opts: [
+      'Gudang tergembok → kunci terjatuh dekat pot → pengumuman kehilangan',
+      'Pengumuman kehilangan → gudang tergembok → kunci terjatuh',
+      'Rika meminjam sapu → Budi menggembok pintu → kunci hilang',
+      'Kunci hilang pukul 06.50 → Rika menggembok pintu'
+    ],
+    ans: 0,
+    exp: 'Berdasarkan petunjuk waktu: 06.50 masih tergembok, 07.05 kunci terlihat jatuh dekat pot, baru 07.20 diumumkan hilang.'
+  },
+  {
+    id: 'BIN-3', no: 3, mapel: 'BIN', materi: 'Teks Informasi: Teknologi Biopori', solo: 'U', diff: 'Mudah', type: 'PGK',
+    q: 'Berdasarkan teks biopori di atas, pilih semua fakta TERSURAT yang benar! (Jawaban lebih dari satu)',
+    opts: [
+      'Halaman sekolah sering tergenang air saat hujan lebat.',
+      'Lubang biopori diisi dengan sampah organik.',
+      'Biopori memancing cacing tanah membuat rongga kecil.',
+      'Lubang biopori wajib diisi pecahan kaca agar air cepat turun.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'Poin 1, 2, dan 3 tertulis jelas di dalam bacaan. Poin 4 bertentangan dengan teks.'
+  },
+  {
+    id: 'BIN-4', no: 4, mapel: 'BIN', materi: 'Teks Fiksi: Misteri Hilangnya Kunci Gudang', solo: 'M', diff: 'Mudah', type: 'BS',
+    q: 'Berdasarkan kutipan misteri kunci gudang di atas, tentukan Benar (B) atau Salah (S) peran masing-masing tokoh!',
+    stmts: [
+      { t: 'Budi adalah saksi awal yang melihat pintu gudang masih tergembok.', a: true },
+      { t: 'Rika menemukan petunjuk fisik berupa gantungan kunci dekat pot.', a: true },
+      { t: 'Pak Penjaga sengaja menyembunyikan kunci di pot bunga.', a: false }
+    ],
+    exp: 'Budi melihat gembok pukul 06.50, Rika melihat kunci jatuh, sedangkan tidak ada bukti Pak Penjaga menyembunyikannya.'
+  },
+  {
+    id: 'BIN-5', no: 5, mapel: 'BIN', materi: 'Teks Informasi: Teknologi Biopori', solo: 'R', diff: 'Sedang', type: 'PG',
+    q: 'Jika sekelompok siswa membuat lubang biopori tetapi membiarkannya kosong tanpa sampah organik, dampak yang paling mungkin terjadi adalah ....',
+    opts: [
+      'Cacing dan mikroorganisme tidak tertarik datang sehingga rongga peresapan tidak terbentuk maksimal.',
+      'Tanah di sekitar lubang justru berubah menjadi lebih subur dan penuh kompos.',
+      'Air hujan tidak akan pernah bisa masuk ke halaman sekolah.',
+      'Lubang akan memproduksi listrik secara alami.'
+    ],
+    ans: 0,
+    exp: 'Sampah organik berfungsi sebagai sumber makanan cacing/mikroorganisme yang membantu membentuk pori-pori tanah.'
+  },
+  {
+    id: 'BIN-6', no: 6, mapel: 'BIN', materi: 'Teks Informasi: Mengenal Panel Surya', solo: 'U', diff: 'Mudah', type: 'PG',
+    svg: 'panelSurya',
+    q: 'Kutipan: "Panel surya menghasilkan arus listrik yang dialirkan menuju beban seperti lampu dan kipas angin." Makna kontekstual kata polisemi "arus" dan "beban" pada kalimat tersebut adalah ....',
+    opts: [
+      'Aliran listrik dan perangkat pemakai daya listrik',
+      'Aliran sungai dan barang berat yang dipikul',
+      'Gelombang laut dan masalah hidup',
+      'Arah angin dan biaya bulanan'
+    ],
+    ans: 0,
+    exp: 'Dalam konteks listrik/PLTS, arus = aliran muatan listrik, sedangkan beban = alat listrik yang memakai daya.'
+  },
+  {
+    id: 'BIN-7', no: 7, mapel: 'BIN', materi: 'Teks Informasi: Mengenal Panel Surya', solo: 'M', diff: 'Mudah', type: 'PGK',
+    q: 'Pilih pasangan istilah teknis panel surya dan fungsinya yang BENAR!',
+    opts: [
+      'Sel fotovoltaik → mengubah cahaya matahari menjadi energi listrik DC',
+      'Inverter → mengubah arus searah (DC) menjadi arus bolak-balik (AC)',
+      'Emisi karbon → gas buang yang berpotensi memicu pemanasan global',
+      'Inverter → menyerap air hujan untuk mendinginkan atap'
+    ],
+    ans: [0, 1, 2],
+    exp: 'Sel fotovoltaik menangkap sinar matahari, inverter mengubah DC→AC, emisi karbon adalah gas buang hasil pembakaran bahan bakar fosil.'
+  },
+  {
+    id: 'BIN-8', no: 8, mapel: 'BIN', materi: 'Teks Fiksi: Sepatu Lusuh di Garis Start', solo: 'R', diff: 'Sedang', type: 'PG',
+    q: 'Kutipan: "Di tengah tatapan muram teman-temannya, Bima tetap tersenyum tulus merapikan tali sepatunya yang mulai sobek." Nuansa konotasi kata "muram" dan "tulus" membangun suasana ....',
+    opts: [
+      'Perpaduan rasa cemas/pesimis di sekitar tokoh dengan ketulusan serta keteguhan hati tokoh',
+      'Suasana pesta yang meriah dan penuh canda tawa',
+      'Kemarahan antaranggota tim yang tidak terkendali',
+      'Rasa bosan karena perlombaan terlalu lama'
+    ],
+    ans: 0,
+    exp: '"Muram" memberi kesan sedih/pesimis, sementara "tulus" menonjolkan keikhlasan dan keteguhan hati Bima.'
+  },
+  {
+    id: 'BIN-9', no: 9, mapel: 'BIN', materi: 'Teks Informasi: Mengenal Panel Surya', solo: 'EA', diff: 'Sukar', type: 'PGK',
+    q: 'Kalimat rumpang: "Agar pasokan daya listrik di malam hari tetap stabil, sistem panel surya rumah tangga memerlukan [ ... ] dan [ ... ]." Pilih dua istilah teknis paling logis!',
+    opts: [
+      'baterai penyimpan daya (aki surya)',
+      'inverter pengubah arus DC ke AC',
+      'knalpot pembuang asap',
+      'pengeras suara halaman'
+    ],
+    ans: [0, 1],
+    exp: 'Malam hari tidak ada matahari sehingga butuh baterai penyimpan daya, dan perangkat rumah membutuhkan inverter untuk mengubah listrik DC ke AC.'
+  },
+  {
+    id: 'BIN-10', no: 10, mapel: 'BIN', materi: 'Teks Informasi: Ancaman Mikroplastik', solo: 'R', diff: 'Sukar', type: 'BS',
+    svg: 'mikroplastik',
+    q: 'Berdasarkan diagram dan teks proses fragmentasi mikroplastik di atas, tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Sampah plastik besar terurai terlebih dahulu oleh panas matahari dan ombak sebelum menjadi partikel < 5 mm.', a: true },
+      { t: 'Mikroplastik masuk ke rantai makanan terlebih dahulu, baru kemudian membentuk botol plastik.', a: false },
+      { t: 'Dampak puncak yang dikhawatirkan adalah masuknya mikroplastik ke tubuh manusia melalui makanan laut.', a: true }
+    ],
+    exp: 'Urutan proses: sampah plastik → terurai panas/ombak → partikel mikroplastik (< 5 mm) → tertelan biota/rantai makanan hingga manusia.'
+  },
+  {
+    id: 'BIN-11', no: 11, mapel: 'BIN', materi: 'Teks Informasi: Ancaman Mikroplastik', solo: 'EA', diff: 'Sukar', type: 'PG',
+    q: 'Tiga paragraf teks membahas: (1) sumber sampah plastik, (2) proses pemecahan menjadi mikroplastik berbahaya bagi biota laut, dan (3) ajakan mengurangi plastik sekali pakai. Ikhtisar paling tepat tanpa distorsi fakta adalah ....',
+    opts: [
+      'Sampah plastik yang terurai menjadi mikroplastik mengancam biota laut dan manusia, sehingga penggunaan plastik sekali pakai perlu dikurangi.',
+      'Semua ikan di seluruh dunia sudah mati akibat sampah botol plastik.',
+      'Masyarakat tidak perlu membuang sampah karena ombak bisa menghancurkannya.',
+      'Plastik sekali pakai sangat baik karena dapat hancur dalam hitungan jam.'
+    ],
+    ans: 0,
+    exp: 'Opsi pertama merangkum seluruh gagasan utama ketiga paragraf secara akurat tanpa menambah/mendistorsi fakta.'
+  },
+  {
+    id: 'BIN-12', no: 12, mapel: 'BIN', materi: 'Teks Fiksi: Sepatu Lusuh di Garis Start', solo: 'M', diff: 'Sedang', type: 'BS',
+    q: 'Cerita dibuka dengan adegan Bima berdiri di garis finis (Kejadian C). Lalu diceritakan kilas balik sebulan lalu saat ia rutin berlari pagi (Kejadian A), dan minggu lalu saat sepatunya mulai sobek namun ia pantang menyerah (Kejadian B). Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Urutan kronologi sebenarnya dari awal hingga akhir adalah A → B → C.', a: true },
+      { t: 'Urutan kronologi sebenarnya selalu sama persis dengan urutan paragraf cerita (C → A → B).', a: false },
+      { t: 'Cerita tersebut menggunakan alur campuran (maju–mundur).', a: true }
+    ],
+    exp: 'Pada alur campuran, kronologi waktu asli tetap diurutkan dari peristiwa paling awal (A → B → C).'
+  },
+  {
+    id: 'BIN-13', no: 13, mapel: 'BIN', materi: 'Teks Informasi: Ancaman Mikroplastik', solo: 'M', diff: 'Mudah', type: 'PG',
+    q: 'Paragraf: "Partikel plastik kecil mengambang di permukaan laut. Banyak ikan mengira partikel berwarna cerah itu adalah makanan. Akhirnya zat berbahaya ikut berpindah ke tubuh ikan." Ide pokok tersirat paragraf tersebut adalah ....',
+    opts: [
+      'Bahaya mikroplastik yang tertelan ikan di laut',
+      'Cara nelayan menangkap ikan di laut dalam',
+      'Warna-warna cerah pada sisik ikan tropis',
+      'Keindahan permukaan laut saat pagi hari'
+    ],
+    ans: 0,
+    exp: 'Ketiga kalimat menjelaskan satu inti: partikel plastik berbahaya masuk ke tubuh ikan karena dikira makanan.'
+  },
+  {
+    id: 'BIN-14', no: 14, mapel: 'BIN', materi: 'Teks Informasi: Ancaman Mikroplastik', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Tujuan utama penulis menyusun teks informasi "Ancaman Mikroplastik" adalah ....',
+    opts: [
+      'Memberi pengetahuan dan meningkatkan kesadaran pembaca tentang bahaya mikroplastik.',
+      'Mempromosikan produk botol plastik sekali pakai.',
+      'Menghibur pembaca dengan kisah fiksi tentang ikan ajaib.',
+      'Mengajarkan cara membuat mainan dari plastik bekas.'
+    ],
+    ans: 0,
+    exp: 'Teks informasi bertema lingkungan bertujuan mengedukasi serta meningkatkan kesadaran pembaca.'
+  },
+  {
+    id: 'BIN-15', no: 15, mapel: 'BIN', materi: 'Teks Fiksi: Pilihan Sulit di Lomba Kebersihan', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Nando menolak menyembunyikan sampah di belakang taman demi menang lomba kebersihan antar-RT. Amanat tersirat dari keputusan Nando adalah ....',
+    opts: [
+      'Kejujuran dan kebersihan sejati jauh lebih berharga daripada kemenangan semu.',
+      'Kita boleh menyembunyikan sampah asalkan tidak ketahuan juri.',
+      'Lomba kebersihan tidak perlu diikuti oleh warga.',
+      'Kemenangan selalu harus diraih dengan segala cara.'
+    ],
+    ans: 0,
+    exp: 'Keputusan Nando mengajarkan nilai kejujuran dan tanggung jawab.'
+  },
+  {
+    id: 'BIN-16', no: 16, mapel: 'BIN', materi: 'Teks Fiksi: Pilihan Sulit di Lomba Kebersihan', solo: 'R', diff: 'Sedang', type: 'PGK',
+    q: 'Doni melarang temannya membersihkan selokan RT tetangga dan berkata, "Kalau mereka bersih, kita susah juara!" Pilih pernyataan yang tepat mengenai motivasi tersembunyi Doni!',
+    opts: [
+      'Doni takut RT-nya kalah dalam penilaian lomba.',
+      'Doni terlalu memprioritaskan piala daripada semangat gotong royong.',
+      'Doni ingin menjaga kesehatan seluruh warga desa.',
+      'Sikap Doni menunjukkan persaingan yang kurang sehat.'
+    ],
+    ans: [0, 1, 3],
+    exp: 'Ucapan Doni jelas didorong rasa takut kalah dan mengutamakan juara di atas gotong royong.'
+  },
+  {
+    id: 'BIN-17', no: 17, mapel: 'BIN', materi: 'Teks Fiksi: Pilihan Sulit di Lomba Kebersihan', solo: 'R', diff: 'Sedang', type: 'PG',
+    q: 'Nilai karakter paling dominan yang mendorong keputusan Nando untuk tetap membersihkan lingkungan secara jujur adalah ....',
+    opts: ['Integritas dan tanggung jawab', 'Keinginan untuk dipuji juri', 'Rasa iri kepada RT lain', 'Sikap mudah menyerah'],
+    ans: 0,
+    exp: 'Integritas berarti bertindak jujur dan sesuai nilai kebaikan meski tidak diawasi.'
+  },
+  {
+    id: 'BIN-18', no: 18, mapel: 'BIN', materi: 'Teks Fiksi: Sepatu Lusuh di Garis Start', solo: 'M', diff: 'Sedang', type: 'PG',
+    q: 'Awalnya Bima merasa malu dengan sepatu lusuhnya. Saat pelatih berpesan, "Sepatu hanya melindungi kaki, semangatmu yang membawamu ke garis finis," Bima bangkit dan berlari kencang. Titik balik (turning point) perubahan sikap Bima adalah ....',
+    opts: [
+      'Pesan pelatih yang menyadarkan pentingnya semangat dibanding tampilan luar',
+      'Saat sepatunya pertama kali dibeli di toko',
+      'Ketika ia memutuskan tidak jadi mengikuti lomba',
+      'Saat hujan deras mengguyur lintasan lari'
+    ],
+    ans: 0,
+    exp: 'Titik balik adalah momen kunci yang mengubah cara pandang/sikap tokoh dari malu menjadi percaya diri.'
+  },
+  {
+    id: 'BIN-19', no: 19, mapel: 'BIN', materi: 'Teks Fiksi: Sepatu Lusuh di Garis Start', solo: 'R', diff: 'Sedang', type: 'BS',
+    q: 'Pada bagian (2) cerita, Bima menunduk gelisah sambil menyembunyikan kakinya. Pada bagian (3) cerita, Bima tersenyum lebar dan melambai ke arah penonton. Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Suasana psikologis Bima bergeser dari minder/gelisah menjadi percaya diri.', a: true },
+      { t: 'Perasaan Bima pada bagian (3) lebih tertekan daripada bagian (2).', a: false },
+      { t: 'Bahasa tubuh tokoh digunakan penulis untuk menunjukkan perubahan perasaan.', a: true }
+    ],
+    exp: 'Menunduk/menyembunyikan kaki = gelisah; tersenyum/melambai = percaya diri.'
+  },
+  {
+    id: 'BIN-20', no: 20, mapel: 'BIN', materi: 'Teks Fiksi: Pilihan Sulit di Lomba Kebersihan', solo: 'EA', diff: 'Sukar', type: 'PG',
+    q: 'Seandainya Nando mengikuti saran Doni untuk menyembunyikan sampah di balik semak, prediksi alur lanjutan yang paling logis terjadi adalah ....',
+    opts: [
+      'Sampah menimbulkan bau, juri menemukan kecurangan, dan nama baik warga tercoreng.',
+      'RT mereka langsung menjadi juara nasional sepanjang masa.',
+      'Sampah tersebut menghilang tanpa bekas dalam semalam.',
+      'Seluruh warga memuji tindakan curang tersebut.'
+    ],
+    ans: 0,
+    exp: 'Tindakan curang menimbulkan risiko ketahuan, bau/kotor, serta merusak kepercayaan warga.'
+  },
+  {
+    id: 'BIN-21', no: 21, mapel: 'BIN', materi: 'Teks Fiksi (A): Bendahara Koperasi', solo: 'U', diff: 'Mudah', type: 'PG',
+    q: 'Ketua kelas berkata kepada Tari (bendahara): "Catatan kasmu serapi buku tabungan bank, Tari. Tidak ada satu rupiah pun yang terselip!" Maksud sebenarnya perkataan ketua kelas adalah ....',
+    opts: [
+      'Memuji kejujuran dan ketelitian Tari dalam mengelola uang kas.',
+      'Menyuruh Tari pindah kerja ke bank kota.',
+      'Menuduh Tari menyembunyikan uang kas kelas.',
+      'Mengeluhkan catatan Tari yang berantakan.'
+    ],
+    ans: 0,
+    exp: 'Perbandingan dengan buku tabungan bank merupakan pujian atas ketelitian dan kejujuran Tari.'
+  },
+  {
+    id: 'BIN-22', no: 22, mapel: 'BIN', materi: 'Teks Fiksi (A): Bendahara Koperasi', solo: 'EA', diff: 'Sukar', type: 'PG',
+    q: 'Apabila seorang pengurus kelas justru memakai uang kas yang dipercayakan kepadanya untuk keperluan pribadi, peribahasa yang paling tepat menggambarkan situasi tersebut adalah ....',
+    opts: [
+      'Pagar makan tanaman',
+      'Bagai air di daun talas',
+      'Besar pasak daripada tiang',
+      'Sedikit demi sedikit lama-lama menjadi bukit'
+    ],
+    ans: 0,
+    exp: '"Pagar makan tanaman" bermakna orang yang dipercaya menjaga sesuatu justru merusaknya.'
+  },
+  {
+    id: 'BIN-23', no: 23, mapel: 'BIN', materi: 'Puisi Anak (B): Buku Jendela Dunia', solo: 'M', diff: 'Mudah', type: 'BS',
+    q: 'Puisi: "Buku adalah jendela dunia / Membawa langkah ke benua jauh / Tintanya menanam cahaya ilmu / Mengusir gelapnya ketidaktahuan." Tentukan Benar (B) atau Salah (S) makna simbolisnya!',
+    stmts: [
+      { t: '"Buku adalah jendela dunia" bermakna buku membuka wawasan luas tentang dunia.', a: true },
+      { t: '"Tintanya menanam cahaya ilmu" bermakna membaca menumbuhkan pengetahuan.', a: true },
+      { t: '"Membawa langkah ke benua jauh" berarti pembaca harus berjalan kaki ke luar negeri.', a: false }
+    ],
+    exp: 'Larik tersebut bersifat kiasan/majas tentang manfaat membaca, bukan berjalan kaki sungguhan.'
+  },
+  {
+    id: 'BIN-24', no: 24, mapel: 'BIN', materi: 'Teks Eksplanasi: Bank Sampah Sekolah', solo: 'EA', diff: 'Sukar', type: 'PGK',
+    q: 'Jika program Bank Sampah Sekolah dihentikan dan sampah kembali dibakar di halaman belakang, pilih semua dampak jangka panjang yang paling logis!',
+    opts: [
+      'Kualitas udara sekolah menurun dan berisiko mengganggu pernapasan.',
+      'Potensi daur ulang dan tabungan sampah siswa hilang.',
+      'Volume timbunan sampah plastik semakin meningkat.',
+      'Udara sekolah menjadi semakin sejuk dan bebas polusi.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'Pembakaran sampah memicu polusi udara, menghilangkan nilai ekonomi daur ulang, dan memperburuk timbunan sampah.'
+  },
+  {
+    id: 'BIN-25', no: 25, mapel: 'BIN', materi: 'Teks Fiksi: Kejujuran di Balik Lukisan Lomba', solo: 'R', diff: 'Sedang', type: 'PG',
+    q: 'Beni melihat sahabatnya kesulitan menyelesaikan lukisan lomba lalu diam-diam ikut melukiskan bagian utamanya padahal aturan lomba melarang bantuan orang lain. Alternatif tindakan paling bijak yang seharusnya dilakukan Beni adalah ....',
+    opts: [
+      'Menyemangati sahabatnya agar berkarya sendiri sesuai aturan lomba.',
+      'Tetap membantu melukis asalkan tidak terlihat juri.',
+      'Menukar lukisan sahabatnya dengan lukisan milik orang lain.',
+      'Merobek lukisan sahabatnya supaya tidak malu.'
+    ],
+    ans: 0,
+    exp: 'Sportivitas dan kejujuran lomba harus dihormati dengan memberi dukungan moral tanpa melanggar aturan.'
+  },
+  {
+    id: 'BIN-26', no: 26, mapel: 'BIN', materi: 'Teks Eksplanasi: Bank Sampah Sekolah', solo: 'EA', diff: 'Sukar', type: 'PGK',
+    q: 'Pilih pernyataan evaluasi kelayakan dan langkah penerapan Bank Sampah yang LOGIS di lingkungan SD!',
+    opts: [
+      'Menyediakan tempat sampah terpilah (plastik, kertas, organik) di depan setiap kelas.',
+      'Menjadwalkan penimbangan sampah plastik/kertas secara rutin sebulan sekali.',
+      'Mewajibkan siswa membawa sampah dari rumah sebanyak 50 kg setiap hari.',
+      'Melibatkan guru dan perwakilan siswa sebagai pengurus pencatatan tabungan sampah.'
+    ],
+    ans: [0, 1, 3],
+    exp: 'Langkah yang realistis dan layak diterapkan adalah fasilitas pilah, jadwal rutin, dan keterlibatan warga sekolah. Membawa 50 kg/hari tidak realistis.'
+  },
+  {
+    id: 'BIN-27', no: 27, mapel: 'BIN', materi: 'Teks 1, 2 & Tabel Survei Sarapan', solo: 'R', diff: 'Sedang', type: 'BS',
+    svg: 'surveiSarapan',
+    q: 'Perhatikan grafik data survei sarapan 100 siswa kelas VI di atas. Teks 1 menyatakan sebagian besar siswa sudah rutin sarapan; Teks 2 mengklaim tidak ada lagi siswa yang melewatkan sarapan. Tentukan Benar (B) atau Salah (S)!',
+    stmts: [
+      { t: 'Argumen Teks 1 valid karena didukung data 64% siswa sarapan rutin.', a: true },
+      { t: 'Argumen Teks 2 tidak valid karena masih ada 10% siswa tidak sarapan.', a: true },
+      { t: 'Jumlah siswa yang kadang-kadang dan tidak sarapan berjumlah 46 siswa.', a: false }
+    ],
+    exp: '64% = mayoritas (Teks 1 valid). Masih ada 10% tidak sarapan (Teks 2 tidak valid). Gabungan kadang + tidak = 26% + 10% = 36 siswa (bukan 46).'
+  },
+  {
+    id: 'BIN-28', no: 28, mapel: 'BIN', materi: 'Teks 1, 2 & Tabel Survei Sarapan', solo: 'EA', diff: 'Sukar', type: 'PG',
+    q: 'Sebuah infografik menggunakan data survei di atas dengan judul: "SELURUH SISWA KELAS VI SUDAH RUTIN SARAPAN PAGI." Kritik paling tepat terhadap ketidakakuratan judul tersebut adalah ....',
+    opts: [
+      'Judul terlalu menggeneralisasi data karena sebenarnya masih ada 36% siswa yang tidak rutin atau tidak sarapan.',
+      'Judul kurang panjang sehingga harus ditambah warna-warni.',
+      'Judul sudah sangat akurat karena 64% sama dengan 100%.',
+      'Data survei tidak boleh ditulis dalam bentuk persen.'
+    ],
+    ans: 0,
+    exp: 'Menggunakan kata "SELURUH" (100%) untuk data 64% merupakan bias generalisasi yang menyesatkan pembaca.'
+  },
+  {
+    id: 'BIN-29', no: 29, mapel: 'BIN', materi: 'Teks Fiksi: Kejujuran di Balik Lukisan Lomba', solo: 'R', diff: 'Sedang', type: 'PG',
+    q: 'Kutipan akhir cerita: "Ruangan mendadak hening. Sahabat Beni mengembalikan piala itu ke meja juri dengan mata berkaca-kaca, lalu memeluk Beni." Teknik penceritaan pengarang yang paling berhasil membangkitkan rasa haru pembaca adalah ....',
+    opts: [
+      'Menggambarkan tindakan jujur dan ekspresi emosional tokoh tanpa menggurui secara berlebihan.',
+      'Menuliskan daftar harga kuas dan cat air di akhir cerita.',
+      'Mengakhiri cerita dengan pertengkaran panjang.',
+      'Menyalin rumus matematika di tengah paragraf penutup.'
+    ],
+    ans: 0,
+    exp: 'Detail visual suasana hening, mata berkaca-kaca, dan pelukan membuat emosi pembaca tersentuh secara alami.'
+  },
+  {
+    id: 'BIN-30', no: 30, mapel: 'BIN', materi: 'Teks Fiksi: Kejujuran di Balik Lukisan Lomba', solo: 'R', diff: 'Sedang', type: 'PGK',
+    q: 'Pilih semua penilaian kritis yang LOGIS sesuai norma kejujuran dan sportivitas lomba atas tindakan Beni yang sempat membantu melukis karya temannya!',
+    opts: [
+      'Niat Beni ingin menolong teman, tetapi caranya melanggar aturan lomba.',
+      'Persahabatan sejati tidak boleh mengorbankan kejujuran.',
+      'Tindakan jujur mengembalikan piala patut diapresiasi sebagai bentuk tanggung jawab.',
+      'Jika ingin menang, aturan lomba boleh diabaikan saat juri tidak melihat.'
+    ],
+    ans: [0, 1, 2],
+    exp: 'Opsi 1, 2, dan 3 menilai tindakan Beni secara adil dan sesuai norma sportivitas.'
+  }
+];
+
+// =========================================================
+// STATE & STORAGE MANAGEMENT
+// =========================================================
+const STORAGE_KEY = 'siap_tka_2027_sdnkaliancar_v1';
+let appState = {
+  user: null, // { email, name }
+  activeTab: 'beranda',
+  materiFilter: { mapel: 'ALL', query: '' },
+  latihanFilter: { mapel: 'ALL', solo: 'ALL', diff: 'ALL' },
+  kisiFilter: { mapel: 'MTK' },
+  answers: {}, // { [soalId]: number | number[] | boolean[] }
+  checked: {}, // { [soalId]: true }
+  timerSec: 5400,
+  timerRunning: false,
+  timerInterval: null
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      appState.user = parsed.user || null;
+      appState.answers = parsed.answers || {};
+      appState.checked = parsed.checked || {};
+    }
+  } catch (e) { /* safe fallback */ }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      user: appState.user,
+      answers: appState.answers,
+      checked: appState.checked
+    }));
+  } catch (e) { /* safe fallback */ }
+}
+
+function showToast(msg, isErr = false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = `no-print fixed top-4 left-1/2 -translate-x-1/2 z-[100] px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold text-white transition-all duration-200 max-w-[92vw] text-center ${isErr ? 'bg-rose-600' : 'bg-slate-900'}`;
+  t.classList.remove('hidden');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.add('hidden'), 2800);
+}
+
+let modalCallback = null;
+function openModal(title, message, onConfirm) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-message').textContent = message;
+  modalCallback = onConfirm;
+  document.getElementById('modal-overlay').classList.remove('hidden');
+}
+document.getElementById('modal-cancel').addEventListener('click', () => {
+  document.getElementById('modal-overlay').classList.add('hidden');
+  modalCallback = null;
+});
+document.getElementById('modal-confirm').addEventListener('click', () => {
+  document.getElementById('modal-overlay').classList.add('hidden');
+  if (typeof modalCallback === 'function') modalCallback();
+  modalCallback = null;
+});
+
+// =========================================================
+// SCORING HELPERS
+// =========================================================
+function isCorrectSoal(s, userAns) {
+  if (userAns === undefined || userAns === null) return false;
+  if (s.type === 'PG') {
+    return userAns === s.ans;
+  }
+  if (s.type === 'PGK') {
+    if (!Array.isArray(userAns) || userAns.length !== s.ans.length) return false;
+    const a = [...userAns].sort().join(',');
+    const b = [...s.ans].sort().join(',');
+    return a === b;
+  }
+  if (s.type === 'BS') {
+    if (!Array.isArray(userAns)) return false;
+    return s.stmts.every((st, i) => userAns[i] === st.a);
+  }
+  return false;
+}
+
+function getStats(mapel = null) {
+  const list = mapel ? SOAL_DATA.filter(s => s.mapel === mapel) : SOAL_DATA;
+  let dijawab = 0, diperiksa = 0, benar = 0;
+  list.forEach(s => {
+    const u = appState.answers[s.id];
+    const hasAns = s.type === 'PG' ? u !== undefined
+      : s.type === 'PGK' ? Array.isArray(u) && u.length > 0
+      : Array.isArray(u) && u.filter(v => typeof v === 'boolean').length === s.stmts.length;
+    if (hasAns) dijawab++;
+    if (appState.checked[s.id]) {
+      diperiksa++;
+      if (isCorrectSoal(s, u)) benar++;
+    }
+  });
+  const pct = list.length ? Math.round((benar / list.length) * 100) : 0;
+  return { total: list.length, dijawab, diperiksa, benar, pct };
+}
+
+function fmtTimer(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function soloBadge(lvl) {
+  const map = { U: 'Unistruktural', M: 'Multistruktural', R: 'Relasional', EA: 'Extended Abstract' };
+  return `<span class="solo-${lvl} inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold" title="${map[lvl]}">SOLO: ${lvl}</span>`;
+}
+
+function diffBadge(d) {
+  const cls = d === 'Mudah' ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+    : d === 'Sedang' ? 'bg-amber-50 text-amber-700 border-amber-200'
+    : 'bg-rose-50 text-rose-700 border-rose-200';
+  return `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border ${cls}">${d}</span>`;
+}
+
+// =========================================================
+// AUTH / GMAIL GATE
+// =========================================================
+function updateUserUI() {
+  if (!appState.user) {
+    document.getElementById('gmail-gate').classList.remove('hidden');
+    document.getElementById('app-shell').classList.add('hidden');
+    return;
+  }
+  document.getElementById('gmail-gate').classList.add('hidden');
+  document.getElementById('app-shell').classList.remove('hidden');
+  document.getElementById('header-user-name').textContent = appState.user.name || 'Siswa Kelas VI';
+  document.getElementById('header-user-email').textContent = appState.user.email;
+}
+
+document.getElementById('gmail-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('input-gmail').value.trim().toLowerCase();
+  const name = document.getElementById('input-nama').value.trim();
+  const errEl = document.getElementById('gmail-error');
+  const gmailRegex = /^[a-z0-9._%+-]+@gmail\.com$/;
+  if (!gmailRegex.test(email)) {
+    errEl.textContent = 'Mohon masukkan alamat Gmail aktif yang valid (harus berakhiran @gmail.com).';
+    errEl.classList.remove('hidden');
+    return;
+  }
+  errEl.classList.add('hidden');
+  appState.user = { email, name: name || email.split('@')[0] };
+  saveState();
+  updateUserUI();
+  switchTab('beranda');
+  showToast(`Selamat belajar, ${appState.user.name}!`);
+});
+
+document.getElementById('btn-logout').addEventListener('click', () => {
+  openModal('Ganti Akun Gmail?', 'Anda akan kembali ke halaman input Gmail. Progres latihan tetap tersimpan di browser ini.', () => {
+    appState.user = null;
+    saveState();
+    updateUserUI();
+  });
+});
+
+// =========================================================
+// NAVIGATION
+// =========================================================
+function switchTab(tab) {
+  appState.activeTab = tab;
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById(`tab-${tab}`);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tab;
+    btn.className = `nav-btn px-3 py-2 rounded-lg text-xs font-semibold transition ${active ? 'bg-[#1e3a5f] text-white' : 'text-slate-600 hover:bg-slate-100'}`;
+  });
+  document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+    const active = btn.dataset.tab === tab;
+    btn.className = `mob-nav-btn flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl text-[10px] font-semibold transition ${active ? 'text-[#0f766e] bg-teal-50' : 'text-slate-500'}`;
+  });
+
+  if (tab === 'beranda') renderBeranda();
+  if (tab === 'materi') renderMateri();
+  if (tab === 'latihan') renderLatihan();
+  if (tab === 'kisikisi') renderKisiKisi();
+  if (tab === 'cetak') renderCetak();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('[data-tab]').forEach(btn => {
+  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+});
+
+// =========================================================
+// RENDER: BERANDA
+// =========================================================
+function renderBeranda() {
+  const sAll = getStats();
+  const sMtk = getStats('MTK');
+  const sBin = getStats('BIN');
+
+  document.getElementById('tab-beranda').innerHTML = `
+    <div class="rounded-3xl bg-gradient-to-r from-[#1e3a5f] via-[#1b4965] to-[#0f766e] text-white p-6 sm:p-8 shadow-lg">
+      <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Kurikulum Merdeka (CP No. 46 Th. 2025) • Taksonomi SOLO</p>
+      <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Halo, ${appState.user ? appState.user.name : 'Siswa'}!</h2>
+      <p class="text-sm text-sky-100 mt-2 max-w-2xl leading-relaxed">
+        Pelajari ringkasan materi bergambar, kerjakan 60 soal latihan (30 Matematika &amp; 30 Bahasa Indonesia) sesuai kisi-kisi TKA SD 2027 SD Negeri Kaliancar, dan cetak materi atau lembar soal kapan saja.
+      </p>
+      <div class="mt-5 flex flex-wrap gap-2.5">
+        <button onclick="switchTab('materi')" class="px-4 py-2.5 rounded-xl bg-white text-[#1e3a5f] text-xs font-bold hover:bg-sky-50 transition">Buka Ringkasan Materi</button>
+        <button onclick="switchTab('latihan')" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-900 text-xs font-bold hover:bg-amber-300 transition">Mulai Latihan Soal</button>
+        <button onclick="switchTab('cetak')" class="px-4 py-2.5 rounded-xl bg-white/15 border border-white/30 text-white text-xs font-bold hover:bg-white/25 transition">Cetak Materi &amp; Soal</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+        <p class="text-[11px] font-semibold text-slate-500">Total Soal Latihan</p>
+        <p class="text-2xl font-extrabold text-slate-900 mt-1">${sAll.total}</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">30 MTK • 30 B. Indonesia</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+        <p class="text-[11px] font-semibold text-slate-500">Progres Dikerjakan</p>
+        <p class="text-2xl font-extrabold text-[#1e3a5f] mt-1">${sAll.dijawab}<span class="text-sm font-semibold text-slate-400">/${sAll.total}</span></p>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+          <div class="h-full bg-[#1e3a5f]" style="width:${Math.round((sAll.dijawab/sAll.total)*100)}%"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+        <p class="text-[11px] font-semibold text-slate-500">Skor Matematika</p>
+        <p class="text-2xl font-extrabold text-blue-700 mt-1">${sMtk.pct}%</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">${sMtk.benar} benar dari ${sMtk.diperiksa} dinilai</p>
+      </div>
+      <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100">
+        <p class="text-[11px] font-semibold text-slate-500">Skor B. Indonesia</p>
+        <p class="text-2xl font-extrabold text-[#0f766e] mt-1">${sBin.pct}%</p>
+        <p class="text-[11px] text-slate-500 mt-0.5">${sBin.benar} benar dari ${sBin.diperiksa} dinilai</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100">
+        <h3 class="text-sm font-extrabold text-[#1e3a5f] mb-3">Panduan Level Taksonomi SOLO</h3>
+        <div class="space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl solo-U"><strong>Unistruktural (U)</strong> — Menerapkan satu fakta, konsep, atau prosedur tunggal (Mudah).</div>
+          <div class="p-2.5 rounded-xl solo-M"><strong>Multistruktural (M)</strong> — Menangani beberapa fakta/langkah terpisah secara berurutan (Mudah–Sedang).</div>
+          <div class="p-2.5 rounded-xl solo-R"><strong>Relasional (R)</strong> — Menghubungkan dan memadukan beberapa konsep menjadi satu kesatuan utuh (Sedang–Sukar).</div>
+          <div class="p-2.5 rounded-xl solo-EA"><strong>Extended Abstract (EA)</strong> — Mengevaluasi, memprediksi, dan memecahkan masalah baru di luar pola rutin (Sukar).</div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col justify-between">
+        <div>
+          <h3 class="text-sm font-extrabold text-[#0f766e] mb-3">Ringkasan Bentuk &amp; Sebaran Soal</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700">
+                  <th class="p-2 text-left rounded-tl-lg">Mapel</th>
+                  <th class="p-2 text-center">PG</th>
+                  <th class="p-2 text-center">PGK</th>
+                  <th class="p-2 text-center">B–S</th>
+                  <th class="p-2 text-center rounded-tr-lg">Total</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                <tr><td class="p-2 font-semibold">Matematika</td><td class="p-2 text-center">16</td><td class="p-2 text-center">8</td><td class="p-2 text-center">6</td><td class="p-2 text-center font-bold">30</td></tr>
+                <tr><td class="p-2 font-semibold">Bahasa Indonesia</td><td class="p-2 text-center">17</td><td class="p-2 text-center">7</td><td class="p-2 text-center">6</td><td class="p-2 text-center font-bold">30</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-slate-500 mt-3">
+            <strong>Keterangan:</strong> Tingkat kesulitan seimbang — 9 Mudah (30%), 13 Sedang (43%), dan 8 Sukar (27%) per mata pelajaran. Waktu simulasi resmi 90 menit per mapel.
+          </p>
+        </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-[11px] text-slate-500">Ingin mengulang latihan dari nol?</span>
+          <button onclick="resetProgress()" class="text-[11px] font-bold text-rose-600 hover:underline">Reset Progres</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function resetProgress() {
+  openModal('Reset Semua Progres?', 'Semua jawaban dan skor latihan Anda akan dihapus dari perangkat ini.', () => {
+    appState.answers = {};
+    appState.checked = {};
+    saveState();
+    showToast('Progres latihan berhasil direset.');
+    renderBeranda();
+  });
+}
+
+// =========================================================
+// RENDER: RINGKASAN MATERI
+// =========================================================
+function jumpToMateri(id) {
+  const el = document.getElementById('materi-card-' + id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.add('ring-2', 'ring-amber-400');
+  setTimeout(() => el.classList.remove('ring-2', 'ring-amber-400'), 1800);
+}
+
+function renderMateri() {
+  const { mapel, query } = appState.materiFilter;
+  const q = query.trim().toLowerCase();
+  const filtered = MATERI_DATA.filter(m => {
+    const okMapel = mapel === 'ALL' || m.mapel === mapel;
+    const kwText = (m.kataKunci || []).map(x => `${x.k} ${x.arti}`).join(' ').toLowerCase();
+    const okQ = !q || m.judul.toLowerCase().includes(q) || m.ringkas.toLowerCase().includes(q) ||
+      m.kategori.toLowerCase().includes(q) || m.poin.join(' ').toLowerCase().includes(q) ||
+      kwText.includes(q) || (m.jebakan || '').toLowerCase().includes(q);
+    return okMapel && okQ;
+  });
+
+  const idxMtk = MATERI_DATA.filter(m => m.mapel === 'MTK');
+  const idxBin = MATERI_DATA.filter(m => m.mapel === 'BIN');
+
+  document.getElementById('tab-materi').innerHTML = `
+    <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">Ringkasan Materi &amp; Kata Kunci</h2>
+        <p class="text-xs text-slate-500">Lengkap dengan indeks cepat, ilustrasi SVG, kata kunci soal, dan jebakan umum yang harus dihindari.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="materi-search" type="text" value="${query}" placeholder="Cari topik / kata kunci..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-[#0f766e] w-44 sm:w-52"/>
+        <button onclick="setMateriMapel('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${mapel==='ALL'?'bg-slate-900 text-white':'bg-slate-100 text-slate-700'}">Semua</button>
+        <button onclick="setMateriMapel('MTK')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${mapel==='MTK'?'bg-[#1e3a5f] text-white':'bg-slate-100 text-slate-700'}">Matematika</button>
+        <button onclick="setMateriMapel('BIN')" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${mapel==='BIN'?'bg-[#0f766e] text-white':'bg-slate-100 text-slate-700'}">B. Indonesia</button>
+        <button onclick="doPrint('materi', '${mapel}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">Cetak</button>
+      </div>
+    </div>
+
+    <!-- INDEKS / DAFTAR ISI MATERI -->
+    <div class="bg-white rounded-2xl p-4 sm:p-5 card-shadow border border-slate-100">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h3 class="text-sm font-extrabold text-slate-900">Indeks Cepat Materi (Daftar Isi)</h3>
+        <span class="text-[11px] font-semibold text-slate-500">Klik topik untuk langsung lompat</span>
+      </div>
+      <div class="grid md:grid-cols-2 gap-4">
+        ${(mapel === 'ALL' || mapel === 'MTK') ? `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#1e3a5f] mb-2">Matematika • 11 Topik (Soal No. 1–30)</p>
+            <div class="space-y-1">
+              ${idxMtk.map(m => `
+                <button type="button" onclick="jumpToMateri('${m.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-sky-200 transition flex items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold text-slate-800 truncate">${m.judul}</span>
+                  <span class="text-[10px] font-bold text-[#1e3a5f] bg-sky-100 px-1.5 py-0.5 rounded shrink-0">${m.soalTerkait}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+        ${(mapel === 'ALL' || mapel === 'BIN') ? `
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+            <p class="text-[11px] font-extrabold uppercase tracking-wide text-[#0f766e] mb-2">Bahasa Indonesia • 6 Topik (Soal No. 1–30)</p>
+            <div class="space-y-1">
+              ${idxBin.map(m => `
+                <button type="button" onclick="jumpToMateri('${m.id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-white border border-transparent hover:border-teal-200 transition flex items-center justify-between gap-2 text-xs">
+                  <span class="font-semibold text-slate-800 truncate">${m.judul}</span>
+                  <span class="text-[10px] font-bold text-[#0f766e] bg-teal-100 px-1.5 py-0.5 rounded shrink-0">${m.soalTerkait}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    </div>
+
+    <div class="grid gap-4">
+      ${filtered.length === 0 ? `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500">Topik atau kata kunci tidak ditemukan.</div>` : filtered.map(m => `
+        <article id="materi-card-${m.id}" class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 transition-all scroll-mt-20">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold text-white ${m.mapel==='MTK'?'bg-[#1e3a5f]':'bg-[#0f766e]'}">${m.mapel==='MTK'?'Matematika':'Bahasa Indonesia'}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600">${m.kategori}</span>
+              <span class="text-[11px] font-semibold text-slate-500">Kisi-kisi: ${m.soalTerkait}</span>
+            </div>
+            <div class="flex gap-1">${m.level.map(l => soloBadge(l)).join('')}</div>
+          </div>
+
+          <h3 class="text-base font-extrabold text-slate-900">${m.judul}</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${m.ringkas}</p>
+
+          ${m.svg && SVGS[m.svg] ? `<div class="svg-box my-4 max-w-lg mx-auto">${SVGS[m.svg]}</div>` : ''}
+
+          <!-- KATA KUNCI CEPAT MENJAWAB -->
+          ${m.kataKunci && m.kataKunci.length ? `
+            <div class="mt-3 p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="text-[11px] font-extrabold uppercase tracking-wide text-indigo-800 mb-2">Kata Kunci Cepat Menjawab</div>
+              <div class="grid sm:grid-cols-2 gap-2">
+                ${m.kataKunci.map(kw => `
+                  <div class="bg-white/90 rounded-lg px-2.5 py-2 border border-indigo-100 text-xs">
+                    <span class="inline-block font-bold text-indigo-900">"${kw.k}"</span>
+                    <span class="text-slate-600"> → ${kw.arti}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <ul class="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc pl-5 leading-relaxed">
+            ${m.poin.map(p => `<li>${p}</li>`).join('')}
+          </ul>
+
+          <div class="mt-4 grid sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-950">
+              <strong class="block text-[11px] uppercase tracking-wide text-sky-700 mb-0.5">Contoh Penerapan</strong>
+              ${m.contoh}
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950">
+              <strong class="block text-[11px] uppercase tracking-wide text-amber-700 mb-0.5">Tips Mengerjakan Soal</strong>
+              ${m.tips}
+            </div>
+            ${m.jebakan ? `
+              <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-950">
+                <strong class="block text-[11px] uppercase tracking-wide text-rose-700 mb-0.5">Waspada Jebakan</strong>
+                ${m.jebakan}
+              </div>
+            ` : ''}
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
+
+  const searchInput = document.getElementById('materi-search');
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => {
+      appState.materiFilter.query = e.target.value;
+      renderMateri();
+      const el = document.getElementById('materi-search');
+      if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+    });
+  }
+}
+
+function setMateriMapel(mp) {
+  appState.materiFilter.mapel = mp;
+  renderMateri();
+}
+
+// =========================================================
+// RENDER: LATIHAN SOAL (60 BUTIR INTERAKTIF)
+// =========================================================
+function renderLatihan() {
+  const { mapel, solo, diff } = appState.latihanFilter;
+  const list = SOAL_DATA.filter(s =>
+    (mapel === 'ALL' || s.mapel === mapel) &&
+    (solo === 'ALL' || s.solo === solo) &&
+    (diff === 'ALL' || s.diff === diff)
+  );
+  const st = getStats(mapel === 'ALL' ? null : mapel);
+
+  document.getElementById('tab-latihan').innerHTML = `
+    <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Latihan Soal Interaktif (60 Butir)</h2>
+          <p class="text-xs text-slate-500">Mendukung PG, PG Kompleks (lebih dari 1 jawaban), dan Benar–Salah.</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-800">
+            Timer: <span id="timer-display">${fmtTimer(appState.timerSec)}</span>
+          </div>
+          <button onclick="toggleTimer()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${appState.timerRunning?'bg-amber-500 text-white':'bg-[#0f766e] text-white'}">
+            ${appState.timerRunning ? 'Jeda' : 'Mulai'}
+          </button>
+          <button onclick="checkAllVisible()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#1e3a5f] text-white hover:bg-slate-800">
+            Nilai Semua
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2 items-center pt-2 border-t border-slate-100 text-xs">
+        <select onchange="setLatihanFilter('mapel', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+          <option value="ALL" ${mapel==='ALL'?'selected':''}>Semua Mapel (60)</option>
+          <option value="MTK" ${mapel==='MTK'?'selected':''}>Matematika (30)</option>
+          <option value="BIN" ${mapel==='BIN'?'selected':''}>B. Indonesia (30)</option>
+        </select>
+        <select onchange="setLatihanFilter('solo', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+          <option value="ALL" ${solo==='ALL'?'selected':''}>Semua Level SOLO</option>
+          <option value="U" ${solo==='U'?'selected':''}>Unistruktural (U)</option>
+          <option value="M" ${solo==='M'?'selected':''}>Multistruktural (M)</option>
+          <option value="R" ${solo==='R'?'selected':''}>Relasional (R)</option>
+          <option value="EA" ${solo==='EA'?'selected':''}>Extended Abstract (EA)</option>
+        </select>
+        <select onchange="setLatihanFilter('diff', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-semibold">
+          <option value="ALL" ${diff==='ALL'?'selected':''}>Semua Kesulitan</option>
+          <option value="Mudah" ${diff==='Mudah'?'selected':''}>Mudah</option>
+          <option value="Sedang" ${diff==='Sedang'?'selected':''}>Sedang</option>
+          <option value="Sukar" ${diff==='Sukar'?'selected':''}>Sukar</option>
+        </select>
+        <span class="ml-auto text-[11px] font-bold text-slate-600">
+          Tampil: ${list.length} soal • Benar: <span class="text-emerald-700">${st.benar}/${st.diperiksa}</span> (${st.pct}%)
+        </span>
+      </div>
+    </div>
+
+    <div class="space-y-4">
+      ${list.length === 0 ? `<div class="bg-white rounded-2xl p-8 text-center text-sm text-slate-500">Tidak ada soal pada kombinasi filter ini.</div>` : list.map(s => renderSoalCard(s)).join('')}
+    </div>
+  `;
+}
+
+function renderSoalCard(s) {
+  const userAns = appState.answers[s.id];
+  const isChecked = !!appState.checked[s.id];
+  const ok = isChecked && isCorrectSoal(s, userAns);
+  const huruf = ['A', 'B', 'C', 'D'];
+  const typeLabel = s.type === 'PG' ? 'Pilihan Ganda' : s.type === 'PGK' ? 'PG Kompleks (>1 jawaban)' : 'Benar–Salah';
+
+  let bodyHtml = '';
+  if (s.type === 'PG') {
+    bodyHtml = `<div class="space-y-2 mt-3">
+      ${s.opts.map((opt, idx) => {
+        const selected = userAns === idx;
+        let cls = 'border-slate-200 bg-slate-50 hover:bg-slate-100';
+        if (isChecked) {
+          if (idx === s.ans) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          else if (selected && idx !== s.ans) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+        } else if (selected) {
+          cls = 'border-[#1e3a5f] bg-sky-50 text-[#1e3a5f] font-semibold';
+        }
+        return `<button type="button" onclick="selectPG('${s.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 transition ${cls}">
+          <span class="w-5 h-5 rounded-md border flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5 ${selected?'bg-[#1e3a5f] text-white border-[#1e3a5f]':'bg-white text-slate-600 border-slate-300'}">${huruf[idx]}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('')}
+    </div>`;
+  } else if (s.type === 'PGK') {
+    const arr = Array.isArray(userAns) ? userAns : [];
+    bodyHtml = `<div class="space-y-2 mt-3">
+      ${s.opts.map((opt, idx) => {
+        const selected = arr.includes(idx);
+        const shouldCheck = s.ans.includes(idx);
+        let cls = 'border-slate-200 bg-slate-50 hover:bg-slate-100';
+        if (isChecked) {
+          if (shouldCheck) cls = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+          else if (selected && !shouldCheck) cls = 'border-rose-400 bg-rose-50 text-rose-900';
+        } else if (selected) {
+          cls = 'border-[#0f766e] bg-teal-50 text-teal-950 font-semibold';
+        }
+        return `<button type="button" onclick="togglePGK('${s.id}', ${idx})" class="w-full text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm flex items-start gap-2.5 transition ${cls}">
+          <span class="w-5 h-5 rounded-md border flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5 ${selected?'bg-[#0f766e] text-white border-[#0f766e]':'bg-white text-slate-600 border-slate-300'}">${selected?'✓':''}</span>
+          <span>${opt}</span>
+        </button>`;
+      }).join('')}
+    </div>`;
+  } else if (s.type === 'BS') {
+    const arr = Array.isArray(userAns) ? userAns : [];
+    bodyHtml = `<div class="overflow-x-auto mt-3">
+      <table class="w-full text-xs sm:text-sm border-collapse border border-slate-200 rounded-xl overflow-hidden">
+        <thead>
+          <tr class="bg-slate-100 text-slate-700">
+            <th class="p-2.5 text-left border border-slate-200">Pernyataan</th>
+            <th class="p-2 text-center border border-slate-200 w-16">Benar</th>
+            <th class="p-2 text-center border border-slate-200 w-16">Salah</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${s.stmts.map((st, idx) => {
+            const val = arr[idx];
+            const rowCls = isChecked ? (val === st.a ? 'bg-emerald-50/70' : 'bg-rose-50/70') : 'bg-white';
+            return `<tr class="${rowCls}">
+              <td class="p-2.5 border border-slate-200 leading-snug">${st.t} ${isChecked ? `<span class="text-[10px] font-bold ml-1 ${st.a?'text-emerald-700':'text-rose-700'}">(Kunci: ${st.a?'B':'S'})</span>` : ''}</td>
+              <td class="p-2 text-center border border-slate-200">
+                <button type="button" onclick="selectBS('${s.id}', ${idx}, true)" class="w-8 h-8 rounded-lg text-xs font-bold border transition ${val===true?'bg-emerald-600 text-white border-emerald-600':'bg-white text-slate-600 border-slate-300'}">B</button>
+              </td>
+              <td class="p-2 text-center border border-slate-200">
+                <button type="button" onclick="selectBS('${s.id}', ${idx}, false)" class="w-8 h-8 rounded-lg text-xs font-bold border transition ${val===false?'bg-rose-600 text-white border-rose-600':'bg-white text-slate-600 border-slate-300'}">S</button>
+              </td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>`;
+  }
+
+  return `
+    <div id="card-${s.id}" class="bg-white rounded-2xl p-5 card-shadow border ${isChecked ? (ok ? 'border-emerald-300' : 'border-rose-300') : 'border-slate-100'}">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white ${s.mapel==='MTK'?'bg-[#1e3a5f]':'bg-[#0f766e]'}">${s.mapel} #${s.no}</span>
+          ${soloBadge(s.solo)}
+          ${diffBadge(s.diff)}
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-100 text-slate-600">${typeLabel}</span>
+        </div>
+        <span class="text-[11px] font-medium text-slate-500">${s.materi}</span>
+      </div>
+
+      ${s.svg && SVGS[s.svg] ? `<div class="svg-box my-3 max-w-md mx-auto">${SVGS[s.svg]}</div>` : ''}
+
+      <p class="text-sm text-slate-900 font-medium leading-relaxed">${s.q}</p>
+      ${bodyHtml}
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" onclick="checkOne('${s.id}')" class="px-4 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-700 transition">
+          ${isChecked ? 'Periksa Ulang' : 'Periksa Jawaban'}
+        </button>
+        ${isChecked ? `<span class="text-xs font-extrabold ${ok?'text-emerald-700':'text-rose-600'}">${ok ? '✓ Jawaban Benar!' : '✗ Belum Tepat — Pelajari Pembahasan'}</span>` : ''}
+      </div>
+
+      ${isChecked ? `
+        <div class="mt-3 p-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs text-sky-950 leading-relaxed">
+          <strong class="text-sky-800">Pembahasan:</strong> ${s.exp}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function setLatihanFilter(key, val) {
+  appState.latihanFilter[key] = val;
+  renderLatihan();
+}
+function selectPG(id, idx) {
+  appState.answers[id] = idx;
+  saveState();
+  renderLatihan();
+}
+function togglePGK(id, idx) {
+  const cur = Array.isArray(appState.answers[id]) ? [...appState.answers[id]] : [];
+  const pos = cur.indexOf(idx);
+  if (pos >= 0) cur.splice(pos, 1); else cur.push(idx);
+  appState.answers[id] = cur;
+  saveState();
+  renderLatihan();
+}
+function selectBS(id, idx, val) {
+  const cur = Array.isArray(appState.answers[id]) ? [...appState.answers[id]] : [];
+  cur[idx] = val;
+  appState.answers[id] = cur;
+  saveState();
+  renderLatihan();
+}
+function checkOne(id) {
+  appState.checked[id] = true;
+  saveState();
+  renderLatihan();
+}
+function checkAllVisible() {
+  const { mapel, solo, diff } = appState.latihanFilter;
+  SOAL_DATA.filter(s =>
+    (mapel === 'ALL' || s.mapel === mapel) &&
+    (solo === 'ALL' || s.solo === solo) &&
+    (diff === 'ALL' || s.diff === diff)
+  ).forEach(s => { appState.checked[s.id] = true; });
+  saveState();
+  renderLatihan();
+  showToast('Semua soal yang tampil telah dinilai & dibuka pembahasannya.');
+}
+function toggleTimer() {
+  if (appState.timerRunning) {
+    clearInterval(appState.timerInterval);
+    appState.timerRunning = false;
+  } else {
+    appState.timerRunning = true;
+    clearInterval(appState.timerInterval);
+    appState.timerInterval = setInterval(() => {
+      if (appState.timerSec > 0) {
+        appState.timerSec--;
+        const el = document.getElementById('timer-display');
+        if (el) el.textContent = fmtTimer(appState.timerSec);
+      } else {
+        clearInterval(appState.timerInterval);
+        appState.timerRunning = false;
+        showToast('Waktu simulasi 90 menit selesai!');
+      }
+    }, 1000);
+  }
+  renderLatihan();
+}
+
+// =========================================================
+// RENDER: KISI-KISI SOLO
+// =========================================================
+function renderKisiKisi() {
+  const mp = appState.kisiFilter.mapel;
+  const rows = SOAL_DATA.filter(s => s.mapel === mp);
+  document.getElementById('tab-kisikisi').innerHTML = `
+    <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-extrabold text-slate-900">Matriks Kisi-Kisi TKA SD 2027</h2>
+        <p class="text-xs text-slate-500">SD Negeri Kaliancar • Kelas VI / Fase C • Kurikulum Merdeka (CP No. 46 Th. 2025)</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="appState.kisiFilter.mapel='MTK'; renderKisiKisi();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${mp==='MTK'?'bg-[#1e3a5f] text-white':'bg-slate-100 text-slate-700'}">Matematika (30)</button>
+        <button onclick="appState.kisiFilter.mapel='BIN'; renderKisiKisi();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${mp==='BIN'?'bg-[#0f766e] text-white':'bg-slate-100 text-slate-700'}">B. Indonesia (30)</button>
+        <button onclick="doPrint('kisikisi', '${mp}')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900">Cetak</button>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 overflow-x-auto">
+      <table class="w-full text-xs border-collapse min-w-[640px]">
+        <thead>
+          <tr class="${mp==='MTK'?'bg-[#1e3a5f]':'bg-[#0f766e]'} text-white">
+            <th class="p-2.5 text-center w-12">No</th>
+            <th class="p-2.5 text-left">Materi / Teks Stimulus</th>
+            <th class="p-2.5 text-left">Ringkasan Pertanyaan / Indikator</th>
+            <th class="p-2.5 text-center">SOLO</th>
+            <th class="p-2.5 text-center">Kesulitan</th>
+            <th class="p-2.5 text-center">Bentuk</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          ${rows.map(r => `
+            <tr class="hover:bg-slate-50">
+              <td class="p-2.5 text-center font-bold">${r.no}</td>
+              <td class="p-2.5 font-semibold text-slate-900">${r.materi}</td>
+              <td class="p-2.5 text-slate-600 max-w-sm truncate">${r.q}</td>
+              <td class="p-2.5 text-center">${soloBadge(r.solo)}</td>
+              <td class="p-2.5 text-center">${diffBadge(r.diff)}</td>
+              <td class="p-2.5 text-center font-semibold">${r.type==='PGK'?'PG Kompleks':r.type==='BS'?'Benar–Salah':'PG'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+  `;
+}
+
+// =========================================================
+// RENDER: PUSAT CETAK & ENGINE PRINT A4
+// =========================================================
+function renderCetak() {
+  document.getElementById('tab-cetak').innerHTML = `
+    <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100">
+      <h2 class="text-lg font-extrabold text-slate-900">Pusat Cetak Materi &amp; Soal (A4)</h2>
+      <p class="text-xs text-slate-500 mt-1">Semua dokumen dicetak lengkap dengan kop resmi <strong>SD Negeri Kaliancar</strong>, gambar ilustrasi tajam, dan blok tanda tangan Kepala Sekolah (kiri bawah) serta Guru Kelas VI (kanan bawah).</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 text-[10px] font-bold">MATERI LENGKAP</span>
+          <h3 class="text-sm font-extrabold text-slate-900 mt-2">Ringkasan Materi + Ilustrasi</h3>
+          <p class="text-xs text-slate-600 mt-1">Cocok untuk dibagikan sebagai modul belajar siswa di rumah atau bahan rangkuman kelas.</p>
+        </div>
+        <div class="mt-4 flex flex-col gap-2">
+          <button onclick="doPrint('materi','MTK')" class="w-full py-2 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold hover:opacity-95">Cetak Materi Matematika</button>
+          <button onclick="doPrint('materi','BIN')" class="w-full py-2 rounded-xl bg-[#0f766e] text-white text-xs font-bold hover:opacity-95">Cetak Materi B. Indonesia</button>
+          <button onclick="doPrint('materi','ALL')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200">Cetak Semua Materi</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-bold">LEMBAR SISWA</span>
+          <h3 class="text-sm font-extrabold text-slate-900 mt-2">Soal Latihan (Tanpa Kunci)</h3>
+          <p class="text-xs text-slate-600 mt-1">Dilengkapi kolom Nama, No. Absen, Kelas, dan Nilai. Siap dijadikan lembar Try Out / Ujian.</p>
+        </div>
+        <div class="mt-4 flex flex-col gap-2">
+          <button onclick="doPrint('soal','MTK')" class="w-full py-2 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold hover:opacity-95">Cetak 30 Soal Matematika</button>
+          <button onclick="doPrint('soal','BIN')" class="w-full py-2 rounded-xl bg-[#0f766e] text-white text-xs font-bold hover:opacity-95">Cetak 30 Soal B. Indonesia</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100 flex flex-col justify-between">
+        <div>
+          <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">PEGANGAN GURU</span>
+          <h3 class="text-sm font-extrabold text-slate-900 mt-2">Kunci Jawaban &amp; Pembahasan</h3>
+          <p class="text-xs text-slate-600 mt-1">Daftar kunci terpisah lengkap dengan pembahasan singkat dan level Taksonomi SOLO setiap butir.</p>
+        </div>
+        <div class="mt-4 flex flex-col gap-2">
+          <button onclick="doPrint('kunci','MTK')" class="w-full py-2 rounded-xl bg-[#1e3a5f] text-white text-xs font-bold hover:opacity-95">Cetak Kunci Matematika</button>
+          <button onclick="doPrint('kunci','BIN')" class="w-full py-2 rounded-xl bg-[#0f766e] text-white text-xs font-bold hover:opacity-95">Cetak Kunci B. Indonesia</button>
+          <button onclick="doPrint('kisikisi','ALL')" class="w-full py-2 rounded-xl bg-slate-100 text-slate-800 text-xs font-bold hover:bg-slate-200">Cetak Kisi-Kisi Lengkap</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-950 leading-relaxed">
+      <strong>Panduan Simpan ke PDF / GitHub Pages:</strong> Saat jendela cetak terbuka, Anda dapat memilih printer atau <em>"Save as PDF"</em>. Untuk memasang aplikasi ini ke GitHub Pages, cukup unggah file <code>index.html</code> ini ke repositori GitHub Anda, lalu aktifkan menu <strong>Settings → Pages → Branch: main</strong>.
+    </div>
+  `;
+}
+
+function kopHtml(judul, subjudul, showIdentitas = false) {
+  return `
+    <div class="print-header-kop">
+      <div style="font-size:9pt; letter-spacing:1px; font-weight:600;">SD NEGERI KALIANCAR • KEC. SELOGIRI • KAB. WONOGIRI</div>
+      <div style="font-size:13pt; font-weight:800; margin-top:2px;">${judul}</div>
+      <div style="font-size:8.8pt; color:#334155; margin-top:2px;">${subjudul}</div>
+    </div>
+    ${showIdentitas ? `
+      <table style="width:100%; border-collapse:collapse; margin-bottom:12px; font-size:9pt;">
+        <tr>
+          <td style="width:50%; padding:2px 0;">Nama Siswa : _________________________________</td>
+          <td style="width:25%; padding:2px 0;">No. Absen : ________</td>
+          <td style="width:25%; padding:2px 0;">Nilai : ________</td>
+        </tr>
+        <tr>
+          <td style="padding:2px 0;">Kelas / Fase : VI (Enam) / Fase C</td>
+          <td colspan="2" style="padding:2px 0;">Hari / Tanggal : ________________________</td>
+        </tr>
+      </table>
+    ` : ''}
+  `;
+}
+
+function sigHtml() {
+  return `
+    <div class="print-sig-grid">
+      <div class="print-sig-col">
+        <div>Mengetahui,</div>
+        <div>Kepala SD Negeri Kaliancar</div>
+        <div style="height:54px;"></div>
+        <div style="font-weight:700;">[Nama Kepala Sekolah]</div>
+        <div>NIP. ..................................</div>
+      </div>
+      <div class="print-sig-col">
+        <div>Kaliancar, ............................ 2027</div>
+        <div>Guru Kelas VI / Penyusun</div>
+        <div style="height:54px;"></div>
+        <div style="font-weight:700;">[Nama Guru Kelas VI]</div>
+        <div>NIP. ..................................</div>
+      </div>
+    </div>
+  `;
+}
+
+function doPrint(mode, mapel) {
+  const area = document.getElementById('print-area');
+  const labelMapel = mapel === 'MTK' ? 'MATEMATIKA' : mapel === 'BIN' ? 'BAHASA INDONESIA' : 'MATEMATIKA & BAHASA INDONESIA';
+  let html = '';
+
+  if (mode === 'materi') {
+    const items = MATERI_DATA.filter(m => mapel === 'ALL' || m.mapel === mapel);
+    html += kopHtml(`RINGKASAN MATERI & KATA KUNCI TKA SD 2027 — ${labelMapel}`, 'Kurikulum Merdeka (CP No. 46 Th. 2025) • Pendekatan Taksonomi SOLO • Kelas VI / Fase C');
+    html += `
+      <div class="print-break-avoid" style="margin-bottom:12px;">
+        <div style="font-size:10pt; font-weight:800; margin-bottom:4px;">INDEKS / DAFTAR ISI MATERI</div>
+        <table class="print-table">
+          <thead><tr><th style="width:70px;">Mapel</th><th>Topik Materi</th><th style="width:75px;">No. Soal</th><th>Kata Kunci Utama</th></tr></thead>
+          <tbody>
+            ${items.map(m => `
+              <tr>
+                <td><strong>${m.mapel==='MTK'?'MTK':'B. Indo'}</strong></td>
+                <td>${m.judul}</td>
+                <td>${m.soalTerkait}</td>
+                <td>${(m.kataKunci||[]).map(k => `"${k.k}"`).join(', ')}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+    items.forEach(m => {
+      html += `
+        <div class="print-break-avoid" style="border:1px solid #94a3b8; border-radius:6px; padding:9px; margin-bottom:10px;">
+          <div style="font-weight:800; font-size:10.5pt; color:#0f172a;">${m.judul} <span style="font-weight:400; font-size:8pt; color:#475569;">(${m.mapel==='MTK'?'Matematika':'B. Indonesia'} • Soal ${m.soalTerkait} • SOLO: ${m.level.join('/')})</span></div>
+          <div style="font-size:8.9pt; margin:3px 0;">${m.ringkas}</div>
+          ${m.svg && SVGS[m.svg] ? `<div class="print-svg-wrap">${SVGS[m.svg]}</div>` : ''}
+          ${m.kataKunci && m.kataKunci.length ? `
+            <div style="background:#eef2ff; border:1px solid #c7d2fe; padding:5px 7px; margin:4px 0; font-size:8.2pt;">
+              <strong>Kata Kunci Cepat Menjawab:</strong>
+              <ul style="margin:2px 0 0 16px;">${m.kataKunci.map(kw => `<li><strong>"${kw.k}"</strong> → ${kw.arti}</li>`).join('')}</ul>
+            </div>
+          ` : ''}
+          <ul style="margin:4px 0 4px 18px; font-size:8.6pt;">${m.poin.map(p => `<li style="margin-bottom:1.5px;">${p}</li>`).join('')}</ul>
+          <div style="font-size:8.3pt; background:#f8fafc; padding:4px 7px; border-left:3px solid #1e3a5f; margin-bottom:3px;"><strong>Contoh:</strong> ${m.contoh}</div>
+          <div style="font-size:8.2pt; background:#fff7ed; padding:4px 7px; border-left:3px solid #d97706;"><strong>Tips:</strong> ${m.tips}${m.jebakan ? ` | <strong>Waspada:</strong> ${m.jebakan}` : ''}</div>
+        </div>
+      `;
+    });
+    html += sigHtml();
+  } else if (mode === 'soal') {
+    const items = SOAL_DATA.filter(s => mapel === 'ALL' || s.mapel === mapel);
+    const huruf = ['A','B','C','D'];
+    html += kopHtml(`SOAL LATIHAN TKA SD TAHUN 2027 — ${labelMapel}`, 'Alokasi Waktu: 90 Menit • Bentuk: PG, PG Kompleks, Benar–Salah', true);
+    items.forEach(s => {
+      html += `<div class="print-break-avoid" style="margin-bottom:10px; font-size:9.2pt;">`;
+      html += `<div style="font-weight:700; margin-bottom:2px;">${s.no}. <span style="font-weight:400;">[${s.type==='PGK'?'PG Kompleks (>1 jawaban benar)':s.type==='BS'?'Benar–Salah':'PG'} • SOLO: ${s.solo}]</span></div>`;
+      if (s.svg && SVGS[s.svg]) html += `<div class="print-svg-wrap">${SVGS[s.svg]}</div>`;
+      html += `<div style="margin-bottom:4px;">${s.q}</div>`;
+      if (s.type === 'PG' || s.type === 'PGK') {
+        html += `<div style="margin-left:14px;">${s.opts.map((o,i) => `<div style="margin-bottom:1.5px;">${s.type==='PGK'?'☐ ':''}${huruf[i]}. ${o}</div>`).join('')}</div>`;
+      } else if (s.type === 'BS') {
+        html += `<table class="print-table"><thead><tr><th>Pernyataan</th><th style="width:45px; text-align:center;">B</th><th style="width:45px; text-align:center;">S</th></tr></thead><tbody>${s.stmts.map(st => `<tr><td>${st.t}</td><td style="text-align:center;">○</td><td style="text-align:center;">○</td></tr>`).join('')}</tbody></table>`;
+      }
+      html += `</div>`;
+    });
+    html += sigHtml();
+  } else if (mode === 'kunci') {
+    const items = SOAL_DATA.filter(s => mapel === 'ALL' || s.mapel === mapel);
+    const huruf = ['A','B','C','D'];
+    html += kopHtml(`KUNCI JAWABAN & PEMBAHASAN — ${labelMapel}`, 'Pegangan Guru • TKA SD Tahun 2027 • Pendekatan Taksonomi SOLO');
+    html += `<table class="print-table"><thead><tr><th style="width:32px; text-align:center;">No</th><th style="width:45px; text-align:center;">Bentuk</th><th style="width:35px; text-align:center;">SOLO</th><th style="width:90px; text-align:center;">Kunci</th><th>Pembahasan</th></tr></thead><tbody>`;
+    items.forEach(s => {
+      const k = s.type === 'PG' ? huruf[s.ans]
+        : s.type === 'PGK' ? s.ans.map(i => huruf[i]).join(', ')
+        : s.stmts.map((st, i) => `${i+1}:${st.a?'B':'S'}`).join(' ');
+      html += `<tr><td style="text-align:center; font-weight:700;">${s.no}</td><td style="text-align:center;">${s.type}</td><td style="text-align:center;">${s.solo}</td><td style="text-align:center; font-weight:700;">${k}</td><td>${s.exp}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+    html += sigHtml();
+  } else if (mode === 'kisikisi') {
+    const items = SOAL_DATA.filter(s => mapel === 'ALL' || s.mapel === mapel);
+    html += kopHtml(`KISI-KISI SOAL TKA SD 2027 — ${labelMapel}`, 'Satuan Pendidikan: SD Negeri Kaliancar • Kurikulum Merdeka (CP No. 46 Th. 2025)');
+    html += `<table class="print-table"><thead><tr><th style="width:30px;">Mapel</th><th style="width:28px;">No</th><th>Materi / Stimulus</th><th>Ringkasan Indikator</th><th style="width:34px;">SOLO</th><th style="width:48px;">Tingkat</th><th style="width:48px;">Bentuk</th></tr></thead><tbody>`;
+    items.forEach(s => {
+      html += `<tr><td>${s.mapel}</td><td style="text-align:center;">${s.no}</td><td>${s.materi}</td><td>${s.q.slice(0,95)}...</td><td style="text-align:center;">${s.solo}</td><td style="text-align:center;">${s.diff}</td><td style="text-align:center;">${s.type}</td></tr>`;
+    });
+    html += `</tbody></table>`;
+    html += sigHtml();
+  }
+
+  area.innerHTML = html;
+  setTimeout(() => { window.print(); }, 120);
+}
+
+// =========================================================
+// INIT
+// =========================================================
+loadState();
+updateUserUI();
+if (appState.user) {
+  switchTab('beranda');
+}
+</script>
+</body>
+</html>

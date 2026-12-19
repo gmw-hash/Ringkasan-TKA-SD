@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Siap TKA SD 2027 — SD Negeri Kaliancar</title>
+  <title>Siap TKA SD 2027 — Bimbel Cipta Cendikia</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -81,7 +81,7 @@
             <path d="M17 24l5 5 10-11" stroke="#fde047" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
-        <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-100">SD Negeri Kaliancar • Kelas VI / Fase C</p>
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-100">Bimbel Cipta Cendikia • Kelas VI / Fase C</p>
         <h1 class="text-2xl font-extrabold mt-1">Siap TKA SD 2027</h1>
         <p class="text-xs text-sky-100/90 mt-1">Ringkasan Materi &amp; Latihan Soal Taksonomi SOLO</p>
       </div>
@@ -127,7 +127,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">Siap TKA SD 2027</h1>
-            <p class="text-[11px] text-slate-500 truncate">SD Negeri Kaliancar • Matematika &amp; B. Indonesia</p>
+            <p class="text-[11px] text-slate-500 truncate">Bimbel Cipta Cendikia • Matematika &amp; B. Indonesia</p>
           </div>
         </div>
 
@@ -804,6 +804,17 @@ const MATERI_DATA = [
     soalTerkait: 'No. 1, 3, 5', level: ['U', 'R'],
     svg: 'biopori',
     ringkas: 'Memahami hubungan sebab–akibat antarparagraf, membedakan fakta tersurat yang tertulis jelas di teks, dan memprediksi dampak jika prosedur diubah.',
+    teksBacaan: [
+      {
+        judulTeks: 'Contoh Bacaan: Lubang Resapan Biopori di Halaman Sekolah',
+        jenis: 'Teks Informasi (3 Paragraf)',
+        isi: `Paragraf 1: Setiap musim hujan tiba, halaman sekolah kerap tergenang air selama berjam-jam. Permukaan tanah yang padat dan tertutup rapat membuat air hujan sulit meresap dengan cepat ke dalam tanah. Akibatnya, aktivitas siswa di lapangan terganggu dan halaman menjadi licin.
+
+Paragraf 2: Untuk mengatasi masalah tersebut, warga sekolah membuat beberapa lubang resapan biopori. Lubang ini dibuat tegak lurus ke dalam tanah dengan diameter sekitar 10 cm dan kedalaman kurang lebih 80 hingga 100 cm. Mulut lubang diperkuat dengan cincin pipa agar tidak mudah longsor saat terkena air hujan.
+
+Paragraf 3: Setelah lubang selesai digali, siswa mengisinya dengan sampah organik seperti daun kering, sisa sayuran kantin, dan kulit buah. Sampah organik ini menarik perhatian cacing tanah dan mikroorganisme untuk datang dan memakannya. Aktivitas hewan tanah tersebut menciptakan rongga-rongga kecil alami (pori tanah) yang terus mempercepat peresapan air hujan sehingga genangan berkurang secara berkelanjutan. Selain itu, sampah organik lama-kelamaan berubah menjadi kompos penyubur tanaman.`
+      }
+    ],
     kataKunci: [
       { k: 'mengapa / alasan / akibat', arti: 'Cari kata hubung sebab–akibat: karena, sehingga, mengakibatkan' },
       { k: 'fakta tersurat', arti: 'Cari kalimat yang PERSIS tertulis di dalam bacaan (tanpa menebak)' },
@@ -812,10 +823,11 @@ const MATERI_DATA = [
     ],
     poin: [
       '<strong>Rantai sebab–akibat biopori:</strong> Sampah organik dimasukkan ke lubang → memancing cacing & mikroorganisme → membentuk pori-pori/rongga alami → air hujan cepat meresap → genangan air berkurang.',
-      '<strong>Fakta tersurat:</strong> Cukup cocokkan pernyataan soal dengan kalimat asli dalam bacaan.',
-      '<strong>Prediksi dampak:</strong> Bayangkan satu tahap prosedur dihilangkan; dampak yang paling logis adalah tahap berikutnya tidak berjalan optimal.'
+      '<strong>Fakta tersurat:</strong> Informasi yang langsung tertulis jelas di dalam bacaan (contoh: diameter lubang ±10 cm, diisi daun kering dan sisa sayuran).',
+      '<strong>Prediksi dampak:</strong> Bayangkan satu tahap prosedur dihilangkan; dampak yang paling logis adalah tahap berikutnya tidak berjalan optimal (tanpa sampah organik → tidak ada makanan cacing → rongga peresapan berkurang).',
+      '<strong>Cara membaca cepat:</strong> Baca kalimat pertama dan terakhir tiap paragraf untuk memetakan Masalah (P1) → Prosedur (P2) → Manfaat & Sebab–Akibat (P3).'
     ],
-    contoh: 'Jika lubang dibiarkan kosong tanpa sampah organik, cacing tidak tertarik datang sehingga rongga peresapan tidak terbentuk maksimal.',
+    contoh: 'Pertanyaan: "Mengapa biopori mengurangi genangan secara berkelanjutan?" → Jawaban menggabungkan P1 & P3: karena cacing yang tertarik sampah organik terus membuat rongga tanah alami yang mempercepat peresapan air.',
     tips: 'Tandai paragraf 1 (masalah) dan paragraf 3 (solusi), lalu gabungkan keduanya dalam 1 kalimat logis.',
     jebakan: 'Memilih opsi yang terdengar baik tetapi <strong>tidak pernah disebut</strong> atau bertentangan dengan bacaan (mis. mengisi lubang dengan pecahan kaca).'
   },
@@ -825,6 +837,17 @@ const MATERI_DATA = [
     soalTerkait: 'No. 6, 7, 9', level: ['U', 'M', 'EA'],
     svg: 'panelSurya',
     ringkas: 'Menguasai makna kontekstual kata polisemi (satu kata banyak makna), fungsi istilah teknis sistem PLTS, serta memilih istilah tepat untuk melengkapi paragraf rumpang.',
+    teksBacaan: [
+      {
+        judulTeks: 'Contoh Bacaan: Mengenal Panel Surya untuk Energi Bersih',
+        jenis: 'Teks Informasi (3 Paragraf)',
+        isi: `Paragraf 1: Di era modern, pemanfaatan cahaya matahari sebagai sumber energi listrik semakin populer. Melalui sel fotovoltaik yang tersusun pada panel surya, sinar matahari diubah langsung menjadi energi listrik arus searah (DC). Teknologi ini ramah lingkungan karena tidak menghasilkan emisi karbon yang memicu pemanasan global.
+
+Paragraf 2: Agar listrik dapat digunakan oleh peralatan rumah tangga maupun sekolah, energi tersebut dialirkan menuju inverter. Inverter bertugas mengubah arus searah (DC) menjadi arus bolak-balik (AC). Setelah melewati proses itu, arus listrik siap mengalir ke berbagai beban seperti lampu ruang kelas, kipas angin, dan proyektor.
+
+Paragraf 3: Tantangan utama panel surya muncul pada malam hari atau saat cuaca mendung karena tidak ada sinar matahari yang masuk. Agar pasokan daya listrik di malam hari tetap stabil, sistem panel surya memerlukan baterai penyimpan daya (aki surya) yang mengisi energi saat siang hari dan bekerja sama dengan inverter saat malam tiba.`
+      }
+    ],
     kataKunci: [
       { k: 'makna kontekstual / polisemi', arti: 'Tentukan arti berdasarkan KALIMAT sekitar, bukan arti umum sehari-hari' },
       { k: 'arus (listrik)', arti: 'Aliran muatan listrik (bukan aliran sungai/laut)' },
@@ -835,10 +858,11 @@ const MATERI_DATA = [
       '<strong>Sel fotovoltaik:</strong> Komponen panel surya yang mengubah cahaya matahari menjadi listrik arus searah (DC).',
       '<strong>Inverter:</strong> Alat yang mengubah listrik arus searah (DC) menjadi arus bolak-balik (AC) agar bisa dipakai perangkat rumah tangga.',
       '<strong>Emisi karbon:</strong> Gas buang hasil pembakaran bahan bakar fosil yang memicu pemanasan global.',
-      '<strong>Baterai/aki surya:</strong> Menyimpan energi listrik di siang hari untuk dipakai saat malam atau mendung.'
+      '<strong>Baterai/aki surya:</strong> Menyimpan energi listrik di siang hari untuk dipakai saat malam atau mendung.',
+      '<strong>Cara cek polisemi:</strong> Tutup kata yang ditanyakan lalu ganti dengan sinonimnya. Jika kalimat tetap nyambung, itulah maknanya!'
     ],
-    contoh: 'Kalimat rumpang tentang kestabilan listrik malam hari paling tepat dilengkapi dengan <strong>baterai penyimpan daya</strong> dan <strong>inverter</strong>.',
-    tips: 'Uji kata pilihanmu dengan memasukkannya langsung ke kalimat rumpang lalu baca ulang—apakah kalimat menjadi masuk akal?',
+    contoh: 'Kalimat: "Arus listrik mengalir menuju beban seperti lampu dan kipas." → <em>arus</em> = aliran listrik; <em>beban</em> = alat listrik pemakai daya.',
+    tips: 'Uji kata pilihanmu dengan memasukkannya langsung ke kalimat rumpang lalu baca ulang—apakah kalimat menjadi masuk akal dan runtut?',
     jebakan: 'Terburu-buru memilih arti pertama kata polisemi yang paling sering didengar (mis. mengartikan <em>arus</em> selalu sebagai air sungai).'
   },
   {
@@ -847,6 +871,17 @@ const MATERI_DATA = [
     soalTerkait: 'No. 10, 11, 13, 14', level: ['U', 'M', 'R', 'EA'],
     svg: 'mikroplastik',
     ringkas: 'Menyusun urutan proses berurutan, merumuskan ikhtisar (ringkasan) utuh antarparagraf tanpa distorsi fakta, menyimpulkan ide pokok tersirat, dan mengidentifikasi tujuan penulis.',
+    teksBacaan: [
+      {
+        judulTeks: 'Contoh Bacaan: Ancaman Mikroplastik di Laut Kita',
+        jenis: 'Teks Informasi (3 Paragraf)',
+        isi: `Paragraf 1: Setiap hari, jutaan sampah plastik seperti botol minuman, sedotan, dan kantong belanja sekali pakai berakhir di sungai dan bermuara ke laut. Sampah plastik tersebut tidak dapat membusuk seperti daun kering. Akibat paparan panas matahari dan hantaman ombak selama bertahun-tahun, plastik besar itu terpecah menjadi serpihan sangat kecil berukuran kurang dari 5 milimeter yang disebut mikroplastik.
+
+Paragraf 2: Partikel plastik kecil mengambang di permukaan laut. Banyak ikan dan penyu mengira partikel berwarna cerah itu adalah makanan alami mereka. Akhirnya, zat berbahaya dari plastik ikut berpindah dan menumpuk di dalam tubuh ikan. Jika ikan tersebut ditangkap dan dikonsumsi manusia, dampak puncaknya adalah masuknya mikroplastik ke dalam tubuh manusia melalui rantai makanan.
+
+Paragraf 3: Oleh sebab itu, kita perlu bijak menggunakan plastik dalam kehidupan sehari-hari. Membawa botol minum isi ulang, memakai tas belanja kain, serta memilah sampah plastik untuk didaur ulang merupakan langkah sederhana namun berdampak besar bagi kelestarian laut dan kesehatan kita bersama.`
+      }
+    ],
     kataKunci: [
       { k: 'urutan tahap / rekonstruksi alur', arti: 'Ikuti penanda waktu: mula-mula → terurai → menjadi kecil → dampak puncak' },
       { k: 'ikhtisar / ringkasan utuh', arti: 'WAJIB memuat gagasan utama SEMUA paragraf tanpa menambah opini/fakta baru' },
@@ -855,10 +890,11 @@ const MATERI_DATA = [
     ],
     poin: [
       '<strong>Tahap fragmentasi:</strong> Sampah plastik besar → terkena panas matahari & ombak → pecah menjadi partikel &lt; 5 mm (mikroplastik) → tertelan biota laut → masuk ke rantai makanan manusia.',
-      '<strong>Syarat ikhtisar bebas distorsi:</strong> Tidak menggunakan kata berlebihan (<em>semua, pasti punah, tidak perlu</em>) yang tidak sesuai dengan isi teks.',
-      '<strong>Membedakan ide pokok vs kalimat penjelas:</strong> Ide pokok bersifat umum dan didukung oleh kalimat-kalimat lain.'
+      '<strong>Syarat ikhtisar bebas distorsi:</strong> Harus mencakup P1 (asal plastik), P2 (bahaya bagi ikan & manusia), dan P3 (ajakan mengurangi plastik). Tidak boleh memakai kata berlebihan (<em>semua, pasti punah</em>).',
+      '<strong>Ide pokok tersirat:</strong> Bila tidak ada satu kalimat utama yang persis mewakili isi, rumuskan sendiri inti gabungan seluruh kalimat dalam paragraf.',
+      '<strong>Tujuan penulis:</strong> Dibedakan menjadi menginformasikan (memberi fakta), membujuk/mengajak (persuasif), atau menjelaskan proses (eksplanasi).'
     ],
-    contoh: 'Paragraf 1 (sumber plastik) + 2 (bahaya bagi ikan/manusia) + 3 (kurangi plastik sekali pakai) → Ikhtisar tepat harus menyatukan ketiganya.',
+    contoh: 'Ide pokok tersirat Paragraf 2 adalah: <strong>Bahaya mikroplastik yang tertelan ikan di laut dan masuk ke rantai makanan manusia</strong>.',
     tips: 'Coret opsi ikhtisar yang hanya membahas 1 paragraf atau yang melebih-lebihkan fakta ("semua ikan sudah mati").',
     jebakan: 'Tertarik pada opsi yang menyalin 1 kalimat menarik saja sebagai ikhtisar, padahal itu hanya bagian kecil bacaan.'
   },
@@ -868,6 +904,21 @@ const MATERI_DATA = [
     soalTerkait: 'No. 24, 26, 27, 28', level: ['R', 'EA'],
     svg: 'surveiSarapan',
     ringkas: 'Memprediksi dampak jangka panjang penghentian program, menilai kelayakan langkah lokal di sekolah, serta menguji validitas argumen dan bias judul infografik berdasarkan data.',
+    teksBacaan: [
+      {
+        judulTeks: 'Contoh Bacaan A: Program Bank Sampah Sekolah',
+        jenis: 'Teks Eksplanasi',
+        isi: `Bank Sampah Sekolah adalah program pengelolaan sampah yang mengajak siswa memilah sampah plastik, kertas, dan organik di depan setiap kelas. Sebulan sekali, perwakilan siswa dan guru menimbang sampah plastik serta kertas kering untuk ditukar menjadi catatan tabungan. Selain mengurangi tumpukan sampah, program ini mencegah kebiasaan buruk membakar sampah di halaman belakang sekolah yang dapat menimbulkan polusi asap berbahaya bagi pernapasan.`
+      },
+      {
+        judulTeks: 'Contoh Bacaan B: Teks 1 vs Teks 2 tentang Survei Sarapan (100 Siswa)',
+        jenis: 'Perbandingan Data & Argumen',
+        isi: `• Teks 1 (Puskesmas): "Sebagian besar siswa kelas VI sudah memiliki kesadaran sarapan pagi secara rutin sebelum berangkat sekolah."
+• Teks 2 (Klaim Media): "Program gizi sekolah telah tuntas sepenuhnya sehingga tidak ada lagi siswa yang melewatkan sarapan pagi."
+• Judul Infografik (Contoh Bias): "SELURUH SISWA KELAS VI SUDAH RUTIN SARAPAN PAGI!"
+• Fakta Data Survei (100 siswa): Sarapan Rutin = 64% (64 siswa), Kadang-kadang = 26% (26 siswa), Tidak Sarapan = 10% (10 siswa).`
+      }
+    ],
     kataKunci: [
       { k: 'dampak jangka panjang', arti: 'Pikirkan akibat berantai jika kebiasaan buruk terus berlanjut (polusi, kesehatan, timbunan)' },
       { k: 'kelayakan implementasi lokal', arti: 'Pilih langkah realistis yang sanggup dijalankan warga SD' },
@@ -877,9 +928,10 @@ const MATERI_DATA = [
     poin: [
       '<strong>Dampak penghentian Bank Sampah:</strong> Sampah kembali dibakar → polusi asap & gangguan pernapasan → kehilangan nilai daur ulang/tabungan → timbunan sampah meningkat.',
       '<strong>Kriteria program sekolah yang layak:</strong> Fasilitas sederhana (tempat sampah terpilah), jadwal rutin masuk akal (sebulan sekali), dan melibatkan guru + perwakilan siswa.',
-      '<strong>Cara memeriksa bias judul:</strong> Jika data menunjukkan 64% sarapan rutin, 26% kadang-kadang, dan 10% tidak sarapan, maka judul "SELURUH SISWA SUDAH SARAPAN" adalah <strong>tidak akurat (bias generalisasi)</strong>.'
+      '<strong>Cara memeriksa validitas argumen:</strong> Teks 1 = <strong>Valid</strong> karena 64% memang mayoritas/sebagian besar (>50%). Teks 2 = <strong>Tidak valid</strong> karena masih ada 10% siswa tidak sarapan.',
+      '<strong>Cara menemukan bias judul:</strong> Bandingkan kata mutlak pada judul ("SELURUH") dengan persentase nyata (64% ≠ 100%, masih ada 36% yang kadang-kadang/tidak sarapan).'
     ],
-    contoh: 'Teks 1 ("sebagian besar rutin sarapan") = <strong>Valid</strong> (64% > 50%). Teks 2 ("tidak ada yang melewatkan sarapan") = <strong>Tidak valid</strong> (ada 10%).',
+    contoh: 'Gabungan siswa kadang-kadang dan tidak sarapan = <code>26% + 10% = 36%</code> (36 siswa), bukan 46 siswa.',
     tips: 'Setiap kali melihat kata kuantitas (<em>semua, sebagian besar, hampir tidak ada, seluruh</em>), langsung cek angka tabelnya!',
     jebakan: 'Tidak menjumlahkan sisa persen (26% + 10% = 36%) sehingga melewatkan bukti ketidakakuratan judul infografik.'
   },
@@ -889,6 +941,18 @@ const MATERI_DATA = [
     soalTerkait: 'No. 2, 4, 8, 12, 18, 19', level: ['M', 'R'],
     svg: null,
     ringkas: 'Menganalisis urutan peristiwa berdasarkan bukti waktu/tempat, ciri & peran tokoh, konotasi kata pembangun suasana, titik balik karakter, dan alur campuran (maju–mundur).',
+    teksBacaan: [
+      {
+        judulTeks: 'Contoh Narasi 1: Misteri Hilangnya Kunci Gudang Olahraga',
+        jenis: 'Teks Fiksi Misteri',
+        isi: `Pagi itu suasana sekolah masih sepi. Pukul 06.50, Budi yang baru tiba melihat pintu gudang olahraga masih tergembok rapat. Lima belas menit kemudian, pukul 07.05, Rika meminjam sapu di teras samping gudang dan melihat sebuah gantungan kunci berlogo sekolah terjatuh di dekat pot bunga melati, namun ia belum tahu kunci itu milik siapa sehingga ia membiarkannya. Tepat pukul 07.20, Pak Penjaga sekolah tampak panik dan mengumumkan di depan kelas bahwa kunci gudang olahraga telah hilang.`
+      },
+      {
+        judulTeks: 'Contoh Narasi 2: Sepatu Lusuh di Garis Start',
+        jenis: 'Teks Fiksi (Alur Campuran)',
+        isi: `Bima berdiri di garis finis dengan napas terengah-engah, tersenyum lebar lalu melambai ke arah penonton (Kejadian C — Masa Kini). Di balik senyumnya, ia teringat perjuangannya sebulan yang lalu saat ia rutin berlari pagi mengelilingi lapangan desa tanpa mengeluh (Kejadian A — Kilas Balik). Seminggu sebelum lomba, tali sepatunya sobek dan ia sempat menunduk gelisah di tengah tatapan muram teman-temannya (Kejadian B — Kilas Balik). Namun, pesan pelatih mengubah segalanya: "Sepatu hanya melindungi kaki, semangatmu yang membawamu ke garis finis." Dengan hati tulus dan tekad baru, Bima bangkit hingga akhirnya berhasil menuntaskan lomba.`
+      }
+    ],
     kataKunci: [
       { k: 'urutan paling logis (misteri)', arti: 'Susun berdasarkan jam/waktu paling awal → bukti fisik → kejadian akhir' },
       { k: 'konotasi pembangun suasana', arti: 'Kata bernuansa sedih/tegang (muram, sepi) vs hangat/teguh (tulus, lapang)' },
@@ -897,10 +961,11 @@ const MATERI_DATA = [
     ],
     poin: [
       '<strong>Keterkaitan bukti fisik & waktu:</strong> Buat garis waktu sederhana (<code>06.50 → 07.05 → 07.20</code>) untuk mengunci urutan kejadian sebenarnya.',
-      '<strong>Peran tokoh:</strong> Bedakan siapa yang melihat langsung (saksi), siapa yang menemukan petunjuk, dan jangan menuduh tanpa bukti teks.',
-      '<strong>Pergeseran suasana psikologis:</strong> Amati perubahan bahasa tubuh tokoh (mis. menunduk gelisah → tersenyum percaya diri).'
+      '<strong>Peran tokoh:</strong> Bedakan saksi awal (Budi), penemu petunjuk fisik (Rika), dan pelapor (Pak Penjaga). Jangan menuduh tokoh bersalah tanpa bukti teks!',
+      '<strong>Pergeseran suasana psikologis:</strong> Amati perubahan bahasa tubuh tokoh (menunduk gelisah → tersenyum lebar dan melambai).',
+      '<strong>Alur campuran:</strong> Walau cerita dibuka dengan adegan garis finis (C), kronologi asli kejadian tetap <strong>A → B → C</strong>.'
     ],
-    contoh: 'Cerita dimulai saat Bima di garis finis (C), lalu mengingat latihan sebulan lalu (A) dan sepatu sobek minggu lalu (B). Kronologi aslinya adalah <strong>A → B → C</strong>.',
+    contoh: 'Titik balik Bima pada cerita di atas adalah <strong>pesan pelatih tentang pentingnya semangat dibandingkan tampilan sepatu</strong>.',
     tips: 'Jangan bingung dengan urutan paragraf! Pada cerita kilas balik, paragraf 1 belum tentu kejadian paling awal.',
     jebakan: 'Menuduh tokoh bersalah pada soal misteri padahal tidak ada kalimat bukti fisik yang mendukung di dalam kutipan.'
   },
@@ -910,6 +975,27 @@ const MATERI_DATA = [
     soalTerkait: 'No. 15, 16, 17, 20, 21, 22, 23, 25, 29, 30', level: ['U', 'M', 'R', 'EA'],
     svg: null,
     ringkas: 'Menyimpulkan pesan moral (amanat), motivasi tersembunyi di balik dialog, alternatif solusi bijak, makna tersirat ucapan, peribahasa sepadan, makna simbolis puisi bermajas, dan apresiasi teknik penceritaan.',
+    teksBacaan: [
+      {
+        judulTeks: 'Contoh Narasi 1: Pilihan Sulit di Lomba Kebersihan Kampung',
+        jenis: 'Teks Fiksi Dilema',
+        isi: `Menjelang penilaian lomba kebersihan antar-RT, Doni berbisik kepada Nando, "Nando, tumpuk saja sisa daun dan plastik itu di belakang taman biar tidak kelihatan juri! Jangan bantu RT sebelah membersihkan selokan, nanti kalau mereka bersih kita susah juara!" Nando menggeleng pelan. Ia menolak menyembunyikan sampah dan tetap mengajak warga membersihkan selokan bersama-sama. Baginya, kampung yang benar-benar bersih jauh lebih penting daripada sekadar piala.`
+      },
+      {
+        judulTeks: 'Contoh Narasi 2: Bendahara Koperasi & Kejujuran Lukisan Lomba',
+        jenis: 'Teks Fiksi (A) & Dialog Emosional',
+        isi: `• Bendahara Koperasi: Saat pemeriksaan akhir bulan, ketua kelas tersenyum bangga dan berkata kepada Tari, "Catatan kasmu serapi buku tabungan bank, Tari. Tidak ada satu rupiah pun yang terselip!" (Bermakna pujian atas kejujuran & ketelitian Tari.)
+• Kejujuran di Balik Lukisan Lomba: Karena ingin menolong sahabatnya yang kewalahan, Beni sempat diam-diam ikut melukiskan bagian utama kanvas padahal aturan melarang bantuan. Setelah pengumuman juara, ruangan mendadak hening. Sahabat Beni mengembalikan piala itu ke meja juri dengan mata berkaca-kaca, lalu memeluk Beni.`
+      },
+      {
+        judulTeks: 'Contoh Puisi Anak (B): Buku Jendela Dunia',
+        jenis: 'Puisi Bermajas (4 Larik)',
+        isi: `Buku adalah jendela dunia
+Membawa langkah ke benua jauh
+Tintanya menanam cahaya ilmu
+Mengusir gelapnya ketidaktahuan`
+      }
+    ],
     kataKunci: [
       { k: 'amanat / nilai karakter', arti: 'Pelajaran baik dari keputusan tokoh (jujur, tanggung jawab, sportif, peduli)' },
       { k: 'motivasi tersembunyi', arti: 'Alasan pribadi di balik tindakan/ucapan tokoh (mis. takut kalah, egois)' },
@@ -917,8 +1003,9 @@ const MATERI_DATA = [
       { k: 'makna simbolis / majas puisi', arti: 'Makna KIASAN (tidak harfiah). Contoh: "jendela dunia" = membuka wawasan' }
     ],
     poin: [
-      '<strong>Peribahasa yang sering keluar:</strong> <em>Pagar makan tanaman</em> (orang yang dipercaya justru merugikan) | <em>Bagai air di daun talas</em> (tidak tetap pendirian) | <em>Besar pasak daripada tiang</em> (pengeluaran lebih besar dari pemasukan) | <em>Sedikit demi sedikit lama-lama menjadi bukit</em> (menabung/tekun).',
+      '<strong>Peribahasa yang sering keluar:</strong> <em>Pagar makan tanaman</em> (orang yang dipercaya justru merugikan) | <em>Bagai air di daun talas</em> (tidak tetap pendirian) | <em>Besar pasak daripada tiang</em> (pengeluaran lebih besar dari pemasukan) | <em>Sedikit demi sedikit lama-lama menjadi bukit</em> (tekun/menabung).',
       '<strong>Dilema moral & sportivitas:</strong> Selalu pilih solusi yang menghormati kejujuran dan aturan lomba meski melibatkan sahabat sendiri.',
+      '<strong>Makna simbolis puisi:</strong> "Jendela dunia" = membuka wawasan; "cahaya ilmu" = pengetahuan; "gelapnya ketidaktahuan" = kebodohan/kurangnya informasi.',
       '<strong>Apresiasi teknik penceritaan:</strong> Penulis memakai detail tindakan emosional (hening, mata berkaca-kaca, pelukan) agar pembaca haru tanpa perlu menggurui.'
     ],
     contoh: 'Pengurus kelas memakai uang kas untuk jajan pribadi → paling tepat diibaratkan <strong>pagar makan tanaman</strong>.',
@@ -929,7 +1016,7 @@ const MATERI_DATA = [
 
 // =========================================================
 // BANK SOAL LATIHAN LENGKAP (30 MTK + 30 BIN = 60 BUTIR)
-// SESUAI DISTRIBUSI KISI-KISI TKA SD 2027 SDN KALIANCAR
+// SESUAI DISTRIBUSI KISI-KISI TKA SD 2027 BIMBEL CIPTA CENDIKIA
 // =========================================================
 const SOAL_DATA = [
   // ================= MATEMATIKA (30 SOAL) =================
@@ -1001,7 +1088,7 @@ const SOAL_DATA = [
   },
   {
     id: 'MTK-9', no: 9, mapel: 'MTK', materi: 'Operasi bilangan cacah', solo: 'U', diff: 'Mudah', type: 'PG',
-    q: 'SD Negeri Kaliancar memiliki 6 kotak buku tulis. Setiap kotak berisi 24 buku. Jika 38 buku dibagikan kepada siswa berprestasi, sisa buku tulis sekarang adalah ....',
+    q: 'Bimbel Cipta Cendikia memiliki 6 kotak buku tulis. Setiap kotak berisi 24 buku. Jika 38 buku dibagikan kepada siswa berprestasi, sisa buku tulis sekarang adalah ....',
     opts: ['106 buku', '116 buku', '144 buku', '98 buku'],
     ans: 0,
     exp: '(6 × 24) - 38 = 144 - 38 = 106 buku.'
@@ -1137,7 +1224,7 @@ const SOAL_DATA = [
   {
     id: 'MTK-23', no: 23, mapel: 'MTK', materi: 'Satuan', solo: 'U', diff: 'Mudah', type: 'PG',
     svg: 'tanggaSatuan',
-    q: 'Jarak rumah Dimas ke SD Negeri Kaliancar adalah 2,4 km. Jika dinyatakan dalam satuan meter, jarak tersebut adalah ....',
+    q: 'Jarak rumah Dimas ke Bimbel Cipta Cendikia adalah 2,4 km. Jika dinyatakan dalam satuan meter, jarak tersebut adalah ....',
     opts: ['2.400 m', '240 m', '24.000 m', '24 m'],
     ans: 0,
     exp: '1 km = 1.000 m, maka 2,4 × 1.000 = 2.400 m.'
@@ -1772,7 +1859,7 @@ function renderBeranda() {
       <p class="text-[11px] font-bold uppercase tracking-wider text-sky-200">Kurikulum Merdeka (CP No. 46 Th. 2025) • Taksonomi SOLO</p>
       <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Halo, ${appState.user ? appState.user.name : 'Siswa'}!</h2>
       <p class="text-sm text-sky-100 mt-2 max-w-2xl leading-relaxed">
-        Pelajari ringkasan materi bergambar, kerjakan 60 soal latihan (30 Matematika &amp; 30 Bahasa Indonesia) sesuai kisi-kisi TKA SD 2027 SD Negeri Kaliancar, dan cetak materi atau lembar soal kapan saja.
+        Pelajari ringkasan materi bergambar, kerjakan 60 soal latihan (30 Matematika &amp; 30 Bahasa Indonesia) sesuai kisi-kisi TKA SD 2027 Bimbel Cipta Cendikia, dan cetak materi atau lembar soal kapan saja.
       </p>
       <div class="mt-5 flex flex-wrap gap-2.5">
         <button onclick="switchTab('materi')" class="px-4 py-2.5 rounded-xl bg-white text-[#1e3a5f] text-xs font-bold hover:bg-sky-50 transition">Buka Ringkasan Materi</button>
@@ -1953,6 +2040,21 @@ function renderMateri() {
           <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${m.ringkas}</p>
 
           ${m.svg && SVGS[m.svg] ? `<div class="svg-box my-4 max-w-lg mx-auto">${SVGS[m.svg]}</div>` : ''}
+
+          <!-- CONTOH NARASI / TEKS BACAAN LENGKAP (KHUSUS BAHASA INDONESIA) -->
+          ${m.teksBacaan && m.teksBacaan.length ? `
+            <div class="my-4 space-y-3">
+              ${m.teksBacaan.map(tb => `
+                <div class="rounded-xl border border-teal-200 bg-teal-50/60 p-4">
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span class="text-xs font-extrabold text-[#0f766e]">${tb.judulTeks}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">${tb.jenis}</span>
+                  </div>
+                  <div class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line font-normal">${tb.isi}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
 
           <!-- KATA KUNCI CEPAT MENJAWAB -->
           ${m.kataKunci && m.kataKunci.length ? `
@@ -2252,7 +2354,7 @@ function renderKisiKisi() {
     <div class="bg-white rounded-2xl p-4 card-shadow border border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h2 class="text-lg font-extrabold text-slate-900">Matriks Kisi-Kisi TKA SD 2027</h2>
-        <p class="text-xs text-slate-500">SD Negeri Kaliancar • Kelas VI / Fase C • Kurikulum Merdeka (CP No. 46 Th. 2025)</p>
+        <p class="text-xs text-slate-500">Bimbel Cipta Cendikia • Kelas VI / Fase C • Kurikulum Merdeka (CP No. 46 Th. 2025)</p>
       </div>
       <div class="flex gap-2">
         <button onclick="appState.kisiFilter.mapel='MTK'; renderKisiKisi();" class="px-3 py-1.5 rounded-lg text-xs font-bold ${mp==='MTK'?'bg-[#1e3a5f] text-white':'bg-slate-100 text-slate-700'}">Matematika (30)</button>
@@ -2297,7 +2399,7 @@ function renderCetak() {
   document.getElementById('tab-cetak').innerHTML = `
     <div class="bg-white rounded-2xl p-5 card-shadow border border-slate-100">
       <h2 class="text-lg font-extrabold text-slate-900">Pusat Cetak Materi &amp; Soal (A4)</h2>
-      <p class="text-xs text-slate-500 mt-1">Semua dokumen dicetak lengkap dengan kop resmi <strong>SD Negeri Kaliancar</strong>, gambar ilustrasi tajam, dan blok tanda tangan Kepala Sekolah (kiri bawah) serta Guru Kelas VI (kanan bawah).</p>
+      <p class="text-xs text-slate-500 mt-1">Semua dokumen dicetak lengkap dengan kop resmi <strong>Bimbel Cipta Cendikia</strong>, gambar ilustrasi tajam, narasi bacaan lengkap Bahasa Indonesia, dan blok tanda tangan Pimpinan Bimbel (kiri bawah) serta Tutor Kelas VI (kanan bawah).</p>
     </div>
 
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2349,7 +2451,7 @@ function renderCetak() {
 function kopHtml(judul, subjudul, showIdentitas = false) {
   return `
     <div class="print-header-kop">
-      <div style="font-size:9pt; letter-spacing:1px; font-weight:600;">SD NEGERI KALIANCAR • KEC. SELOGIRI • KAB. WONOGIRI</div>
+      <div style="font-size:9pt; letter-spacing:1px; font-weight:600;">BIMBEL CIPTA CENDIKIA • PROGRAM TRY OUT &amp; TKA SD</div>
       <div style="font-size:13pt; font-weight:800; margin-top:2px;">${judul}</div>
       <div style="font-size:8.8pt; color:#334155; margin-top:2px;">${subjudul}</div>
     </div>
@@ -2374,16 +2476,16 @@ function sigHtml() {
     <div class="print-sig-grid">
       <div class="print-sig-col">
         <div>Mengetahui,</div>
-        <div>Kepala SD Negeri Kaliancar</div>
+        <div>Pimpinan Bimbel Cipta Cendikia</div>
         <div style="height:54px;"></div>
-        <div style="font-weight:700;">[Nama Kepala Sekolah]</div>
+        <div style="font-weight:700;">[Nama Pimpinan Bimbel]</div>
         <div>NIP. ..................................</div>
       </div>
       <div class="print-sig-col">
-        <div>Kaliancar, ............................ 2027</div>
-        <div>Guru Kelas VI / Penyusun</div>
+        <div>Wonogiri, ............................ 2027</div>
+        <div>Tutor / Pengajar Kelas VI</div>
         <div style="height:54px;"></div>
-        <div style="font-weight:700;">[Nama Guru Kelas VI]</div>
+        <div style="font-weight:700;">[Nama Tutor / Pengajar]</div>
         <div>NIP. ..................................</div>
       </div>
     </div>
@@ -2422,6 +2524,12 @@ function doPrint(mode, mapel) {
           <div style="font-weight:800; font-size:10.5pt; color:#0f172a;">${m.judul} <span style="font-weight:400; font-size:8pt; color:#475569;">(${m.mapel==='MTK'?'Matematika':'B. Indonesia'} • Soal ${m.soalTerkait} • SOLO: ${m.level.join('/')})</span></div>
           <div style="font-size:8.9pt; margin:3px 0;">${m.ringkas}</div>
           ${m.svg && SVGS[m.svg] ? `<div class="print-svg-wrap">${SVGS[m.svg]}</div>` : ''}
+          ${m.teksBacaan && m.teksBacaan.length ? m.teksBacaan.map(tb => `
+            <div style="background:#f0fdfa; border:1px solid #5eead4; padding:6px 8px; margin:4px 0; font-size:8.2pt; border-radius:4px;">
+              <div style="font-weight:700; color:#0f766e; margin-bottom:2px;">${tb.judulTeks} <span style="font-weight:400;">(${tb.jenis})</span></div>
+              <div style="white-space:pre-line; line-height:1.4;">${tb.isi}</div>
+            </div>
+          `).join('') : ''}
           ${m.kataKunci && m.kataKunci.length ? `
             <div style="background:#eef2ff; border:1px solid #c7d2fe; padding:5px 7px; margin:4px 0; font-size:8.2pt;">
               <strong>Kata Kunci Cepat Menjawab:</strong>
@@ -2467,7 +2575,7 @@ function doPrint(mode, mapel) {
     html += sigHtml();
   } else if (mode === 'kisikisi') {
     const items = SOAL_DATA.filter(s => mapel === 'ALL' || s.mapel === mapel);
-    html += kopHtml(`KISI-KISI SOAL TKA SD 2027 — ${labelMapel}`, 'Satuan Pendidikan: SD Negeri Kaliancar • Kurikulum Merdeka (CP No. 46 Th. 2025)');
+    html += kopHtml(`KISI-KISI SOAL TKA SD 2027 — ${labelMapel}`, 'Lembaga: Bimbel Cipta Cendikia • Kurikulum Merdeka (CP No. 46 Th. 2025)');
     html += `<table class="print-table"><thead><tr><th style="width:30px;">Mapel</th><th style="width:28px;">No</th><th>Materi / Stimulus</th><th>Ringkasan Indikator</th><th style="width:34px;">SOLO</th><th style="width:48px;">Tingkat</th><th style="width:48px;">Bentuk</th></tr></thead><tbody>`;
     items.forEach(s => {
       html += `<tr><td>${s.mapel}</td><td style="text-align:center;">${s.no}</td><td>${s.materi}</td><td>${s.q.slice(0,95)}...</td><td style="text-align:center;">${s.solo}</td><td style="text-align:center;">${s.diff}</td><td style="text-align:center;">${s.type}</td></tr>`;
